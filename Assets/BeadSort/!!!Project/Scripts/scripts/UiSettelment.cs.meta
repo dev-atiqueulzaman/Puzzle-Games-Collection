@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 767aa82fea9ffa3489ef32217d80cd88
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ButtonParent: {instanceID: 0}
+  - nextlevelBtn: {instanceID: 0}
+  - retryBtn: {instanceID: 0}
+  - LevelTitle: {instanceID: 0}
+  - Gamemagaer: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
