@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "495183970432",
+    "project_id": "bead-sort-game-49904",
+    "storage_bucket": "bead-sort-game-49904.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495183970432:android:82204010e716a1055c2665",
+        "android_client_info": {
+          "package_name": "com.CybronGames.beadsortbeadsmatchingsolvingpuzzle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlPfIMq827XDGt6f_ppXvXCDBEtd90r3A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
