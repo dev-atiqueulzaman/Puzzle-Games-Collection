@@ -1,2 +1,2 @@
-# Puzzle Games Collection
+# MiniGames-Antistress
 Mini Game: Puzzle Games Collection
