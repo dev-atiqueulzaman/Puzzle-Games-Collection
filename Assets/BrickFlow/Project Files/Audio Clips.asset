@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b23ee1e01dcc1d44a57f4021f99afa3, type: 3}
+  m_Name: Audio Clips
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickAudioClips
+  buttonSound: {fileID: 0}
+  blockPick: {fileID: 0}
+  blockDestroy: {fileID: 0}
+  win: {fileID: 0}
+  lose: {fileID: 0}
+  revive: {fileID: 0}
+  actionDone: {fileID: 0}

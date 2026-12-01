@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b1c1a1f794433b42bc0deee679503a0, type: 3}
+  m_Name: New Device Quality 3 Config
+  m_EditorClassIdentifier: Assembly-CSharp::CarStunts.DeviceQuality3Config
+  low:
+    id: Low
+    qualityIndex: 0
+    antiAliasing: 0
+    lodBias: 1
+    masterTextureLimit: 0
+    pixelLightCount: 0
+    shadowCascades: 0
+    shadowDistance: 40
+    shadowResolution: 1
+    anisotropic: 0
+    softParticles: 0
+    realtimeReflectionProbes: 0
+    streamingMipmaps: 1
+    streamingMipBudgetMB: 96
+    skinWeights: 1
+    enablePostFX: 1
+    postFxRoots: []
+  mid:
+    id: Mid
+    qualityIndex: 1
+    antiAliasing: 0
+    lodBias: 1
+    masterTextureLimit: 0
+    pixelLightCount: 1
+    shadowCascades: 0
+    shadowDistance: 40
+    shadowResolution: 1
+    anisotropic: 0
+    softParticles: 0
+    realtimeReflectionProbes: 0
+    streamingMipmaps: 1
+    streamingMipBudgetMB: 96
+    skinWeights: 2
+    enablePostFX: 1
+    postFxRoots: []
+  high:
+    id: High
+    qualityIndex: 1
+    antiAliasing: 0
+    lodBias: 1
+    masterTextureLimit: 0
+    pixelLightCount: 1
+    shadowCascades: 0
+    shadowDistance: 40
+    shadowResolution: 1
+    anisotropic: 0
+    softParticles: 0
+    realtimeReflectionProbes: 0
+    streamingMipmaps: 1
+    streamingMipBudgetMB: 96
+    skinWeights: 2
+    enablePostFX: 1
+    postFxRoots: []
+  targetFPS: 60
+  lowMemThresholdMB: 3500
+  midMemThresholdMB: 5600
+  lowCpuCores: 5
+  checkGpuMem: 1
+  weakVramMB: 700
+  lowFps: 54
+  lowSeconds: 3
+  highFps: 62
+  highSeconds: 30
+  changeCooldown: 20
+  simulateTier: 2
+  editorOnlySimulation: 1
+  allowCommandLineOverride: 0

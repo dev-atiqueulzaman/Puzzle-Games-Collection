@@ -1,0 +1,10 @@
+﻿using System;
+using UnityEngine;
+
+namespace BrickFlow
+{
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+    public class BrickUniqueIDAttribute : PropertyAttribute
+    {
+    }
+}

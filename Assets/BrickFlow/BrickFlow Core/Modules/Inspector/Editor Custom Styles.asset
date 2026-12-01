@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac56d9b8f0c9b9b190fdb1f6f3d36c80, type: 3}
+  m_Name: Editor Custom Styles
+  m_EditorClassIdentifier: 
+  defaultGUISkin: {fileID: 11400000, guid: 0d392f0bb1dfefc468ce526540dec8dc, type: 2}
+  proGUISkin: {fileID: 11400000, guid: 7cb41da2d0df60a4aa915ae804bf7786, type: 2}
+  icons:
+  - {fileID: 2800000, guid: 965589241f31ac52d983e21801b4b2bd, type: 3}
+  - {fileID: 2800000, guid: 7a9da6fa4ab21bd4205a2182de168aed, type: 3}
+  - {fileID: 2800000, guid: 6c82e8169178c8130bc7bf4f9808fdba, type: 3}
+  - {fileID: 2800000, guid: 2fecb5232430ec449b293b9f0d6c6175, type: 3}
+  - {fileID: 2800000, guid: 5ea261519f2829349bc81d6f65d6a6e6, type: 3}
+  - {fileID: 2800000, guid: 0ead9f2f80f0000cbcfc1d32f45cf6e5, type: 3}
+  - {fileID: 2800000, guid: c9d00dc063257b3d8c2884ad3a4356be, type: 3}
+  - {fileID: 2800000, guid: 34f2fcd5d60729f125829408f8747a19, type: 3}
+  - {fileID: 2800000, guid: cff3b4d1913ee9fb969f133c4aee67a3, type: 3}
+  - {fileID: 2800000, guid: 4221f636e82409c61bfbac362eb71c20, type: 3}
+  - {fileID: 2800000, guid: 1056f3ac8fc6a22b9f327e26803c9cc9, type: 3}
+  - {fileID: 2800000, guid: 994a8eeb437eadcda9035a4d8ffb1f6a, type: 3}
+  - {fileID: 2800000, guid: 3fe75f974d32f5789b56fb1747debcc5, type: 3}
+  - {fileID: 2800000, guid: 405873d688fb958eb9303c5e4dd89c70, type: 3}
+  - {fileID: 2800000, guid: 943d7173083b1a4bc710891676bad6d0, type: 3}
+  - {fileID: 2800000, guid: e5076e454a5eb987988c6454eababc1a, type: 3}
+  - {fileID: 2800000, guid: e0dd40d8fb44c2f69c208fee3ac321b5, type: 3}
+  - {fileID: 2800000, guid: 702dd21541fbf283581c8b8b2ce5ccd9, type: 3}
+  - {fileID: 2800000, guid: 67b048c52de0f8b619743fd57a5b0a82, type: 3}
+  - {fileID: 2800000, guid: aab3e7427ef2901dd20a06e8eeea3e03, type: 3}
+  - {fileID: 2800000, guid: 460502edf17081249301328a43338d02, type: 3}
+  - {fileID: 2800000, guid: 9f0d98f4ed6b0cb17ef0bb26ffe44e63, type: 3}
+  - {fileID: 2800000, guid: 687f9478d7a4eee0a2896970974f4853, type: 3}
+  - {fileID: 2800000, guid: 198aa395f713bb8738b41a11e927e201, type: 3}
+  - {fileID: 2800000, guid: fb3220fcba92d540f9e6758e407631d2, type: 3}
+  - {fileID: 2800000, guid: 626aaea8627cc72d9b71e59f43ad20ee, type: 3}
+  - {fileID: 2800000, guid: 308a3b32e460589895e8b097b26fd68e, type: 3}
+  - {fileID: 2800000, guid: 3719a9cbcfe3340232218d4f7a612353, type: 3}
+  - {fileID: 2800000, guid: a140dc639fa31d96b33ae611e5483fde, type: 3}
+  - {fileID: 2800000, guid: a28c52b3fbcd7754987610a1c00d64e3, type: 3}
+  - {fileID: 2800000, guid: 11a09880ec076db4e9db0063abf03d08, type: 3}
+  - {fileID: 2800000, guid: afb7e484bebb2024db19d936e29f8faa, type: 3}
+  - {fileID: 2800000, guid: a693769146da19040b20dce6c9dab444, type: 3}
+  - {fileID: 2800000, guid: f2c878eec75cfc24e8e41c1bf407ff9c, type: 3}
+  - {fileID: 2800000, guid: 0876d903d07f8414e86d0c05920cc67b, type: 3}
+  missingIcon: {fileID: 2800000, guid: a140dc639fa31d96b33ae611e5483fde, type: 3}
+  hierarchyIcons:
+  - name: Scripts Holder
+    texture: {fileID: 2800000, guid: 17b65043bdc1fcf4b822d16aa36072af, type: 3}
+  - name: Camera
+    texture: {fileID: 2800000, guid: e2392c6e30ccf104e809722acf448e6d, type: 3}
+  - name: Main Camera
+    texture: {fileID: 2800000, guid: e2392c6e30ccf104e809722acf448e6d, type: 3}
+  - name: Light
+    texture: {fileID: 2800000, guid: 11f1946be9e48fb4caac165ee048dc8d, type: 3}
+  - name: Directional Light
+    texture: {fileID: 2800000, guid: 9f2a274442663f949b8bef5726127cab, type: 3}
+  - name: UI Main Canvas
+    texture: {fileID: 2800000, guid: 3ed0206723b2a1f45862a5c3bc392720, type: 3}
+  - name: UI Canvas
+    texture: {fileID: 2800000, guid: 3ed0206723b2a1f45862a5c3bc392720, type: 3}
+  - name: Canvas
+    texture: {fileID: 2800000, guid: 3ed0206723b2a1f45862a5c3bc392720, type: 3}
+  - name: Music
+    texture: {fileID: 2800000, guid: 4a2b48b7dc7604047b3ec59dba7fd0ff, type: 3}
