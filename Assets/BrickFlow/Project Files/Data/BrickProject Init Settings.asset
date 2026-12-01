@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6306719790833783896
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebdea67fbee2d494f81eae41d11f19ec, type: 3}
+  m_Name: BrickFlow.BrickAudioInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickAudioInitModule
+  audioSettings: {fileID: 11400000, guid: caea155cd029b314eb4abccc726a6452, type: 2}
+  audioSourcesPoolSize: 4
+  maxDistance: 30
+  spread: 180
+  rolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &-2241381301510775028
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 739328186e8220e4dbd35270e195d7cf, type: 3}
+  m_Name: BrickFlow.BrickHapticInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickHapticInitModule
+  verboseLogging: 0
+--- !u!114 &-1163801877507336353
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28e5e1099f825a04db642913c56517c0, type: 3}
+  m_Name: BrickFlow.BrickSaveInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickSaveInitModule
+  autoSaveDelay: 0
+  cleanSaveStart: 0
+  webGLPrefix: 
+--- !u!114 &-615065186956898311
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0738cf6240dba4987ffd9fab3821b8, type: 3}
+  m_Name: BrickFlow.BrickLivesSystemInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickLivesSystemInitModule
+  livesData: {fileID: 11400000, guid: 4961f3f8ed8546848a7cadf281ec9d84, type: 2}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e5740576ce2054da0c925edbe8a7f8, type: 3}
+  m_Name: BrickProject Init Settings
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickProjectInitSettings
+  modules:
+  - {fileID: -1163801877507336353}
+  - {fileID: 8145948974914180653}
+  - {fileID: -6306719790833783896}
+  - {fileID: 2190247741186834055}
+  - {fileID: -2241381301510775028}
+  - {fileID: 7045865701895166175}
+  - {fileID: 8613680029576798548}
+  - {fileID: -615065186956898311}
+  - {fileID: 2454249171393516591}
+--- !u!114 &2190247741186834055
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0aa45fdd84b03b439feb2c1c4d61b3a, type: 3}
+  m_Name: BrickFlow.BrickCurrencyInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickCurrencyInitModule
+  currenciesDatabase: {fileID: 11400000, guid: 2f6139972401b31488699c5b6c07f6c9, type: 2}
+--- !u!114 &2454249171393516591
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77ef632b328132d459a7e89b16569602, type: 3}
+  m_Name: BrickFlow.BrickScreenSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickScreenSettings
+  setFrameRateAutomatically: 1
+  defaultFrameRate: 60
+  batterySaveFrameRate: 30
+  sleepTimeout: -1
+--- !u!114 &7045865701895166175
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 057b80d0e44fcd743a64124e7ab0e849, type: 3}
+  m_Name: BrickFlow.BrickDevPanelInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickDevPanelInitModule
+  settings: {fileID: 11400000, guid: 93de954e78645ad44bda03e03e3b7c09, type: 2}
+--- !u!114 &8145948974914180653
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21940ed27efa3b8ac84399b27e1eb9d9, type: 3}
+  m_Name: BrickFlow.BrickTweenInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickTweenInitModule
+  customEasingFunctions: []
+  tweensUpdateCount: 300
+  tweensFixedUpdateCount: 30
+  tweensLateUpdateCount: 0
+  verboseLogging: 0
+--- !u!114 &8613680029576798548
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdcead370ec905342a0e18be0c195138, type: 3}
+  m_Name: BrickFlow.BrickGameInitModule
+  m_EditorClassIdentifier: Assembly-CSharp::BrickFlow.BrickGameInitModule
+  gameData: {fileID: 11400000, guid: 4ea96bbf1eab4494d82bff22a36b7429, type: 2}

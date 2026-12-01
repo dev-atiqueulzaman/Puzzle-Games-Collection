@@ -1,0 +1,285 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2588703bfce692644aabf1a52dde92fb, type: 3}
+  m_Name: Level Database
+  m_EditorClassIdentifier: 
+  levels:
+  - {fileID: 11400000, guid: 39c2b45f412d23d4bbe45e24ceda8307, type: 2}
+  - {fileID: 11400000, guid: 554c113c4bee91e4aa1cb0204872e1e1, type: 2}
+  - {fileID: 11400000, guid: 1d56da99106d9d647ab06699b3fbd1f7, type: 2}
+  - {fileID: 11400000, guid: 2feef792da019244b9ce40774ad3257e, type: 2}
+  - {fileID: 11400000, guid: 07a6b870f3d07114bb299f2aa8d34fd5, type: 2}
+  - {fileID: 11400000, guid: 78faed34f82e7c94fa4b97bee8bf107f, type: 2}
+  - {fileID: 11400000, guid: 7ad0d8823e1096543b62784cd62884b8, type: 2}
+  - {fileID: 11400000, guid: aea701ce1b8e7fa44901551879bd7488, type: 2}
+  - {fileID: 11400000, guid: b03eec9aad00fdf4ca5428bf1b4a8cdd, type: 2}
+  - {fileID: 11400000, guid: b7ed91395717c9e48b96b714bcfc8342, type: 2}
+  - {fileID: 11400000, guid: ed0b4597b8f269849a1df550a58b6a00, type: 2}
+  - {fileID: 11400000, guid: c086f9953a92aef47ad0c1d016516f8b, type: 2}
+  - {fileID: 11400000, guid: 79dcfdb803714874b8f9da40a1815983, type: 2}
+  - {fileID: 11400000, guid: 1c0ec19a17842c44998fdc464fdc0352, type: 2}
+  - {fileID: 11400000, guid: 56f2079d111ffe34b8fb73ab6984e725, type: 2}
+  - {fileID: 11400000, guid: 4c90558111ed60e4892ef24a1fdf2ca3, type: 2}
+  - {fileID: 11400000, guid: 8e1001da520c48346b3f10e8d8a3c085, type: 2}
+  - {fileID: 11400000, guid: f1f82c2e2cfc34941bd74826436876a1, type: 2}
+  - {fileID: 11400000, guid: df982af64c5db184d9b3af12b0d48438, type: 2}
+  - {fileID: 11400000, guid: 2a6efd0c845f16c4a94e86d32ceebcb4, type: 2}
+  - {fileID: 11400000, guid: 1e8af8eef45d3b34aa9d136ac4720ce3, type: 2}
+  - {fileID: 11400000, guid: a893c5d190380664784c9e7d7a786cb1, type: 2}
+  - {fileID: 11400000, guid: 14a8c304402415f4496a316a8b4d25ab, type: 2}
+  - {fileID: 11400000, guid: 99c823c2fd08c8b4ea86533402cafa97, type: 2}
+  - {fileID: 11400000, guid: be911ce48152a1e41902b47a4ff22cba, type: 2}
+  - {fileID: 11400000, guid: e78d7fa6918303243aef01ebb0a64252, type: 2}
+  - {fileID: 11400000, guid: 586ddbdbcb19ae94985330613f6a4531, type: 2}
+  - {fileID: 11400000, guid: bfc24e40e47a096499f1a3b0abd6597c, type: 2}
+  - {fileID: 11400000, guid: 9c12caca9f349b54f8872f43bdeef0b1, type: 2}
+  - {fileID: 11400000, guid: a84bdfcd8b298c34a8c87dc893c75bbd, type: 2}
+  - {fileID: 11400000, guid: 2c60195c39353244ea6c346ae632917c, type: 2}
+  - {fileID: 11400000, guid: a2dce3fbfe94334469d6863225fe8640, type: 2}
+  - {fileID: 11400000, guid: 0f39234a581499446b948d4260a98aa9, type: 2}
+  - {fileID: 11400000, guid: c360b25d376fcf84583e614e9ecfdc09, type: 2}
+  - {fileID: 11400000, guid: d61bce537dcd2be47ba8f793bf08e43b, type: 2}
+  - {fileID: 11400000, guid: 8e030bdd2d7cd024e97e87aab5951f16, type: 2}
+  - {fileID: 11400000, guid: 7f55ddebc8f7f1e4a876fb6e0dda3806, type: 2}
+  - {fileID: 11400000, guid: 8efd416630c295940bc6301b202ac14c, type: 2}
+  - {fileID: 11400000, guid: e9af307198322f942b056b25c7b50add, type: 2}
+  - {fileID: 11400000, guid: f32746dc68a9a2e4baec624a4048bf33, type: 2}
+  - {fileID: 11400000, guid: 002e54cc476dcbc439a4d66f9341aaf4, type: 2}
+  - {fileID: 11400000, guid: 92f5babdcc8bc784d82acdc2db6fa7ce, type: 2}
+  - {fileID: 11400000, guid: da908f87e87590542a5437f98349059e, type: 2}
+  - {fileID: 11400000, guid: 1fa7da0f5ad3591429d1579fd75b8e1c, type: 2}
+  - {fileID: 11400000, guid: 88d7dc3057396124e98970a6d9561604, type: 2}
+  - {fileID: 11400000, guid: c8f0ead2b1d96e84ab6259e58fbcf885, type: 2}
+  - {fileID: 11400000, guid: 626b925fb3ba2c7468be8411fca52feb, type: 2}
+  - {fileID: 11400000, guid: f2307386b97fdb840acef00ddb0e5bc3, type: 2}
+  - {fileID: 11400000, guid: 5fd4f8dfc76ce56428428a89720f02a4, type: 2}
+  - {fileID: 11400000, guid: ed1d19333de77ea45b82ea7d0dbb401a, type: 2}
+  - {fileID: 11400000, guid: 052ced52d04a5da4380d1a0a80deb299, type: 2}
+  - {fileID: 11400000, guid: 436400e825bfd2b4d8c6844c0f091334, type: 2}
+  - {fileID: 11400000, guid: a099bc9ef2bce29409733998448c5b3d, type: 2}
+  - {fileID: 11400000, guid: a0704603989617e459b56c6ba71f289c, type: 2}
+  - {fileID: 11400000, guid: 3234cc280ba674646a9e13cf51c2e132, type: 2}
+  - {fileID: 11400000, guid: eb881452090f9f84badc73023fa29721, type: 2}
+  - {fileID: 11400000, guid: b65689ac6a4d1cb49a4901a830efd01d, type: 2}
+  - {fileID: 11400000, guid: c30b2eb28cc2a6445a7c9d85bad614cd, type: 2}
+  - {fileID: 11400000, guid: 60907453be22043488175e66b74ff104, type: 2}
+  - {fileID: 11400000, guid: e2b016fe695aa45478038682ef0f4b2f, type: 2}
+  - {fileID: 11400000, guid: c5495bc4a084a1f40bccd1a98f5c22a5, type: 2}
+  - {fileID: 11400000, guid: b8db4d8c8adfb8e4ca6294f1914ae679, type: 2}
+  - {fileID: 11400000, guid: 4cf55f8c77faeae47896e23697f11604, type: 2}
+  - {fileID: 11400000, guid: b046715505543bb4ca21646d343f1e0c, type: 2}
+  - {fileID: 11400000, guid: 2e13c668c0b177644a7c015e8c41076a, type: 2}
+  - {fileID: 11400000, guid: 40887d178b81d5f4a8f0d54752f7f652, type: 2}
+  - {fileID: 11400000, guid: cc2480b418e0c8a4eba48b9a67a33865, type: 2}
+  - {fileID: 11400000, guid: 3a1f3d7dc12f49b4589ebe5b10534e6d, type: 2}
+  - {fileID: 11400000, guid: 1f03eb0fe61b8f64ba170ee5517a5964, type: 2}
+  - {fileID: 11400000, guid: 7ab4f1c6b058f0c4bbed42a93b7677ad, type: 2}
+  - {fileID: 11400000, guid: 2c2ee2cede3f0154c9d29a2fc5c0d886, type: 2}
+  - {fileID: 11400000, guid: 734a2642b8ccd3c4eb080a28523c92c4, type: 2}
+  - {fileID: 11400000, guid: 6cb45939c3a27584a92cd5f2cb249659, type: 2}
+  - {fileID: 11400000, guid: 70781120fd2453e44843853fc0ff2f6a, type: 2}
+  - {fileID: 11400000, guid: f288e1071e9ed5c4ca06d263d912e219, type: 2}
+  - {fileID: 11400000, guid: f2d1c11f31449b349b64f3ea026010a1, type: 2}
+  - {fileID: 11400000, guid: 16c2506682cb46b43a31eeb8b42b981c, type: 2}
+  - {fileID: 11400000, guid: 15dfc103555e89240acea80a85faad87, type: 2}
+  - {fileID: 11400000, guid: 9789142a49844ae4c8f8adaa1c4fe9f0, type: 2}
+  - {fileID: 11400000, guid: fd62a5409e09f7844b4742fe27bf443f, type: 2}
+  - {fileID: 11400000, guid: d53693c817fedeb4684ef8b059f49b72, type: 2}
+  - {fileID: 11400000, guid: 344bf7ce9179e9f4b8b47085405f0b42, type: 2}
+  - {fileID: 11400000, guid: af5f831b0ba0e844d879416578b8136b, type: 2}
+  - {fileID: 11400000, guid: 32493d8f7af43eb48ad8ad0c260981c3, type: 2}
+  - {fileID: 11400000, guid: 687616ae78ea33a49911eaa303d71d02, type: 2}
+  - {fileID: 11400000, guid: 24c59e2fc35127748aed9f2ffc7a3fbc, type: 2}
+  - {fileID: 11400000, guid: 24e730b52cf8a684882e51f6a7756461, type: 2}
+  - {fileID: 11400000, guid: d10fcc0283e7d5341a2fa8f1b4188007, type: 2}
+  - {fileID: 11400000, guid: 41985cccf152e9a4f8667857d3ad3fca, type: 2}
+  - {fileID: 11400000, guid: 7884bc7c229429442a7c6a165e884bb4, type: 2}
+  - {fileID: 11400000, guid: feb5ef5d41e44d54190f3447133ad390, type: 2}
+  - {fileID: 11400000, guid: 1f385e5fa504b5d4c8e9517d6e1a423e, type: 2}
+  - {fileID: 11400000, guid: d4ed083ce75ae5d409d8d24ee6b3048a, type: 2}
+  - {fileID: 11400000, guid: ef5aa8426727ce648a0a7d4d96139e3c, type: 2}
+  - {fileID: 11400000, guid: 42ad673a2fd4b7c4f922c9d5a132cbcb, type: 2}
+  - {fileID: 11400000, guid: 310eb42c4d594de4a9e6be6d53ee4dcc, type: 2}
+  - {fileID: 11400000, guid: 0f02828cdbba84e45903a8e0d6ac7271, type: 2}
+  - {fileID: 11400000, guid: e424eff7e869bd94c936e072f6cf6f20, type: 2}
+  - {fileID: 11400000, guid: be8fc8f030e618d4fad05e5caa71c503, type: 2}
+  - {fileID: 11400000, guid: 48677bafe0e4ab3428162f5ceb49b73f, type: 2}
+  cells:
+  - type: 0
+    color: {r: 0.14465404, g: 0.14465404, b: 0.14465404, a: 1}
+    texture: {fileID: 0}
+  - type: 1
+    color: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
+    texture: {fileID: 2800000, guid: a6c3415f0fec0044e97796a21827da5f, type: 3}
+  - type: 2
+    color: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
+    texture: {fileID: 2800000, guid: 8f983a8f52a2c56408e8cef10c51422c, type: 3}
+  - type: 3
+    color: {r: 1, g: 1, b: 1, a: 1}
+    texture: {fileID: 0}
+  - type: 4
+    color: {r: 1, g: 1, b: 1, a: 1}
+    texture: {fileID: 2800000, guid: 50495c030399cf647a6678eab36e6bd3, type: 3}
+  - type: 5
+    color: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
+    texture: {fileID: 2800000, guid: 60902d708714bcb48a103b4a27cb904c, type: 3}
+  - type: 6
+    color: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
+    texture: {fileID: 2800000, guid: ef74eb49577708d4a841dd24cf7e8b86, type: 3}
+  editorColorData:
+  - type: 0
+    color: {r: 1, g: 0.28773582, b: 0.28773582, a: 1}
+  - type: 1
+    color: {r: 1, g: 0.5294118, b: 0, a: 1}
+  - type: 2
+    color: {r: 1, g: 0.8980392, b: 0.19215687, a: 1}
+  - type: 3
+    color: {r: 0.41960785, g: 0.8784314, b: 0.3254902, a: 1}
+  - type: 4
+    color: {r: 0.09376113, g: 0.46226418, b: 0.14603874, a: 1}
+  - type: 5
+    color: {r: 0.18039216, g: 0.85882354, b: 0.7137255, a: 1}
+  - type: 6
+    color: {r: 0.0061409646, g: 0.39945906, b: 0.4339623, a: 1}
+  - type: 7
+    color: {r: 0.3915094, g: 0.8729391, b: 1, a: 1}
+  - type: 8
+    color: {r: 0.2216981, g: 0.2867215, b: 0.8867924, a: 1}
+  - type: 9
+    color: {r: 0.48455715, g: 0.24857599, b: 0.9245283, a: 1}
+  - type: 10
+    color: {r: 1, g: 0.4481132, b: 0.92899704, a: 1}
+  effects:
+  - type: 1
+    behavior: {fileID: 5495424169295056676, guid: 596f28c67775d0547bbbd5be97236f16,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 2f25f539d6243de4ab7f0efb43e90ab5, type: 3}
+      description: Move object only in one direction
+  - type: 8
+    behavior: {fileID: 5007164018975433569, guid: 8e153fd5cf1a3b94c9eb99155a02887b,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 418f33e17b64eb347aea5dd15bc52ad5, type: 3}
+      description: Explodes after a set amount of seconds
+  - type: 3
+    behavior: {fileID: 8100233630114107516, guid: 67385f850a0d6604f970bd9216802863,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: d61a073a79b5eb942a8f8209df4bf1ff, type: 3}
+      description: Remove blocks to destroy
+  - type: 4
+    behavior: {fileID: 4866782987578403454, guid: f9a5654260cb0044fb8b2c85f756d9f1,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 842a0218311312c4ab2aefa21e8eb095, type: 3}
+      description: Can go only trough star gates
+  - type: 6
+    behavior: {fileID: 7301585654520792882, guid: fc57998033925574b98008ff88ead1fe,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 0
+      previewSprite: {fileID: 0}
+      description: Collect keys to unlock
+  - type: 5
+    behavior: {fileID: 5566912849930557074, guid: d0ac3c1ce630338469ec1ecc0ff8991a,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 5236a51abb6f1de49853e0ef9cb344d5, type: 3}
+      description: Collect keys to unlock
+  - type: 2
+    behavior: {fileID: 8863652644904918711, guid: 37ca8d9220befad4196437c2e6a03c3a,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 48779f35bc98c9342b98fc6332b81bf1, type: 3}
+      description: Clear outer layer first
+  - type: 9
+    behavior: {fileID: 239606019965372055, guid: 3d31916e158fe8641896b5fa822c5493,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: d65e49cc5097b1f4a82644bbffb4b726, type: 3}
+      description: Collect scissors to cut the rope
+  - type: 10
+    behavior: {fileID: 4527575497750605635, guid: 96c1de63fc88f844db490a9d3ee7aca6,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 0
+      previewSprite: {fileID: 0}
+      description: 
+  - type: 7
+    behavior: {fileID: 3634700796323261713, guid: 9e74913994e36eb468a066a9cfa1e2c2,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 7bb180eae3203794aa5147596349e587, type: 3}
+      description: Blocks are linked until one destroyed
+  gateEffects:
+  - type: 1
+    behavior: {fileID: 3492373244063392266, guid: 0c0c0aedbe086c04980f5a3c2a638315,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 0
+      previewSprite: {fileID: 0}
+      description: 
+  - type: 3
+    behavior: {fileID: 9161825192674407136, guid: 7bb1a2617d273e64d99dd3bb970e72ca,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 643d28dbe57f354469b32484254db317, type: 3}
+      description: Collect keys to unlock
+  - type: 2
+    behavior: {fileID: 335150622840780887, guid: de9faaabfc37ac94a9eaa23f40cc32be,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 0f17bd5e58c602f4e917d3d3e341a757, type: 3}
+      description: Open by removing block
+  - type: 4
+    behavior: {fileID: 641876896737741705, guid: d6e53038548121747bbc308faadc0cf7,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: d61a073a79b5eb942a8f8209df4bf1ff, type: 3}
+      description: Remove blocks to unlock
+  interactableObjects:
+  - type: 1
+    prefab: {fileID: 1399291873933249407, guid: 30d7736b36e2b2243900608d778fe9de,
+      type: 3}
+    announcementPopupData:
+      showAnnouncementPopup: 1
+      previewSprite: {fileID: 21300000, guid: 9248ae83f377f9c4cbc5e6260ece33dd, type: 3}
+      description: Restricts blocks of other colors
+  mapLevelDatas:
+  - levelType: 0
+    prefab: {fileID: 5349201653133725730, guid: a545dc05b48f0714cac7c396c21533ff,
+      type: 3}
+    lable: Normal
+    icon: {fileID: 0}
+    iconScale: 1
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+  - levelType: 1
+    prefab: {fileID: 5349201653133725730, guid: 9c7b615dd7d12de42b2288b001500b20,
+      type: 3}
+    lable: Hard
+    icon: {fileID: 21300000, guid: 9ad7a1bd8d9dd444f8dc8c27f864ce0e, type: 3}
+    iconScale: 1
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
