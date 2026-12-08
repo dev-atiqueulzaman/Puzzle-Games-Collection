@@ -32,6 +32,11 @@ namespace MultiTechStudio.EscapeGame
         [SerializeField] private Color musicToggleOnColor = new Color(0.2f, 0.8f, 0.2f); // Green
         [SerializeField] private Color musicToggleOffColor = new Color(0.5f, 0.7f, 0.9f); // Light Blue
 
+        [Header("Vibration Toggle")]
+        [SerializeField] private Toggle vibrationToggle;
+        [SerializeField] private Image vibrationToggleBackground;
+        [SerializeField] private RectTransform vibrationToggleHandle;
+
         [Header("Animation Settings")]
         [SerializeField] private float toggleAnimationDuration = 0.2f;
 #if MT_DOTWEEN
@@ -70,6 +75,13 @@ namespace MultiTechStudio.EscapeGame
                 musicToggle.isOn = DataSaver.IsMusicOn();
                 UpdateMusicToggleVisual(musicToggle.isOn, false);
                 musicToggle.onValueChanged.AddListener(OnMusicToggleChanged);
+            }
+
+            if (vibrationToggle != null)
+            {
+                vibrationToggle.SetIsOnWithoutNotify(DataSaver.IsVibrationOn());
+                UpdateVibrationToggleVisual(vibrationToggle.isOn, false);
+                vibrationToggle.onValueChanged.AddListener(OnVibrationToggleChanged);
             }
 
         }
@@ -128,6 +140,33 @@ namespace MultiTechStudio.EscapeGame
             {
                 SoundManager.PlaySound("button");
             }
+        }
+
+        private void OnVibrationToggleChanged(bool isOn)
+        {
+            DataSaver.SetVibration(isOn);
+            UpdateVibrationToggleVisual(isOn, true);
+
+            if (SoundManager != null && SoundManager.SoundEnabled)
+                SoundManager.PlaySound("button");
+        }
+
+        private void UpdateVibrationToggleVisual(bool isOn, bool animate)
+        {
+            if (vibrationToggleBackground == null || vibrationToggleHandle == null) return;
+
+            Color color = isOn ? soundToggleOnColor : soundToggleOffColor;
+            Vector2 position = isOn ? _toggleHandleOnPosition : _toggleHandleOffPosition;
+#if MT_DOTWEEN
+            if (animate)
+            {
+                vibrationToggleBackground.DOColor(color, toggleAnimationDuration).SetEase(toggleEase);
+                vibrationToggleHandle.DOAnchorPos(position, toggleAnimationDuration).SetEase(toggleEase);
+                return;
+            }
+#endif
+            vibrationToggleBackground.color = color;
+            vibrationToggleHandle.anchoredPosition = position;
         }
 
         private void UpdateSoundToggleVisual(bool isOn, bool animate = true)

@@ -6867,7 +6867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadNextScene2
   nextSceneName: splashscreenFBinit
-  minDisplaySeconds: 3
+  minDisplaySeconds: 1.5
   loadingSlider: {fileID: 1307676150}
 --- !u!4 &2124193866
 Transform:

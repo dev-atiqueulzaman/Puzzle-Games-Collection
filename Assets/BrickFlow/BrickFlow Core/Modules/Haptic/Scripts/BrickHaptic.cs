@@ -14,7 +14,7 @@ namespace BrickFlow
         private static bool isActive;
         public static bool IsActive
         {
-            get { return isActive; }
+            get { return PlayerPrefs.HasKey("HAPTIC_STATE") ? PlayerPrefs.GetInt("HAPTIC_STATE") == 1 : isActive; }
             set
             {
                 isActive = value;

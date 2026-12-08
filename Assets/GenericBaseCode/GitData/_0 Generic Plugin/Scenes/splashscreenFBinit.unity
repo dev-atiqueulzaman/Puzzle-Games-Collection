@@ -1984,7 +1984,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad7011023321f924489dd0dda992bc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  addition: 0.01
+  addition: 0.03
   tickSeconds: 0.02
   loading_slider: {fileID: 1307676150}
   popupPanel: {fileID: 1001682921}

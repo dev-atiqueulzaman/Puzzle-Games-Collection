@@ -92,7 +92,8 @@ public class BeadManager : MonoBehaviour
             InRightBowl = true;
             actualcollider.IncreasePercentage();
             PlaySoundEffect();
-            MMVibrationManager.Haptic(HapticTypes.MediumImpact, false, true, this);
+            if (global::DataSaver.IsVibrationOn())
+                MMVibrationManager.Haptic(HapticTypes.MediumImpact, false, true, this);
         }
         if (collision.gameObject.CompareTag("base"))
         {

@@ -24,10 +24,10 @@ public partial class ResourceManager : Singleton<ResourceManager>
 
     public static int Coins
     {
-        get => PrefManager.GetInt(nameof(Coins));
+        get => DataSaver.GetCoins();
         set
         {
-            PrefManager.SetInt(nameof(Coins),value);
+            DataSaver.SetCoins(value);
             CoinsChanged?.Invoke(value);
         }
     }

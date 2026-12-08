@@ -550,7 +550,8 @@ namespace Watermelon
 
         public static bool IsVibrationEnabled()
         {
-            return vibrationState;
+            // HAPTIC_STATE is the app-wide vibration setting
+            return vibrationState && PlayerPrefs.GetInt("HAPTIC_STATE", 1) == 1;
         }
 
         public static void SetVibrationState(bool vibrationState)

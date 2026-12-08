@@ -87,8 +87,8 @@ namespace MultiTechStudio.EscapeGame
         [Header("Coins")]
         public int coins
         {
-            get => PlayerPrefs.GetInt("Coins", 0);
-            private set => PlayerPrefs.SetInt("Coins", value);
+            get => global::DataSaver.GetCoins();
+            private set => global::DataSaver.SetCoins(value);
         }
         public void AddCoins(int amount)
         {
