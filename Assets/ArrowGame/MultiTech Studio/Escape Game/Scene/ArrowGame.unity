@@ -4899,8 +4899,8 @@ MonoBehaviour:
   debugLogs: 0
   blockTapsOverUI: 1
   baseTouchRadiusMm: 4
-  minTouchRadiusPx: 6
-  maxTouchRadiusPx: 150
+  minTouchRadiusPx: 15
+  maxTouchRadiusPx: 80
   arrowWidthInfluence: 1.25
   gridSizeInfluence: 1
   referenceCellPx: 64
@@ -4909,7 +4909,7 @@ MonoBehaviour:
   lineWidthMultiplier: 1
   headBonusPx: 0
   directHitBiasPx: 0
-  preferFreeArrows: 0
+  preferFreeArrows: 1
   ambiguityMarginMm: 1
   touchDragThreshold: 18
   minDragThresholdPx: 6
@@ -4919,7 +4919,7 @@ MonoBehaviour:
   fallbackDpi: 400
   dpiScaleStrength: 1
   longPressDurationSeconds: 0.4
-  longPressHighlightWidthMultiplier: 1.8
+  longPressHighlightWidthMultiplier: 1.5
   longPressHighlightColor: {r: 1, g: 0.92, b: 0.3, a: 0.55}
   cameraController: {fileID: 330585548}
 --- !u!4 &297269869
@@ -26720,9 +26720,9 @@ MonoBehaviour:
   spacing: 1.5
   origin: {x: -8.73, y: -7.82}
   dotPrefab: {fileID: 3620330977679871756, guid: b4f14ca0fd2474c1aa7523c157161c49, type: 3}
-  scaleAmount: 2
-  duration: 1
-  changeColorOfMaterial: 1
+  scaleAmount: 1.8
+  duration: 0.1
+  changeColorOfMaterial: 0
   lightBlue: {r: 0.5, g: 0.8, b: 1, a: 1}
   celebrationColors:
   - {r: 0.98, g: 0.3, b: 0.3, a: 1}
@@ -26730,8 +26730,8 @@ MonoBehaviour:
   - {r: 0.3, g: 0.55, b: 1, a: 1}
   - {r: 0.35, g: 0.85, b: 0.45, a: 1}
   - {r: 0.75, g: 0.4, b: 0.95, a: 1}
-  celebrationStagger: 0.03
-  celebrationLoopCount: 3
+  celebrationStagger: 0.08
+  celebrationLoopCount: 1
   dotsParent: {fileID: 1219854283}
 --- !u!4 &1219854283
 Transform:
