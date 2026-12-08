@@ -211,8 +211,8 @@ public class GameSelectionController : MonoBehaviour
         float top = (Screen.height - Screen.safeArea.yMax) / scale;
         float bottom = Screen.safeArea.yMin / scale;
 
-        if (!global::Prefs.RemoveAds && Screen.dpi > 0f)
-            bottom += 50f * (Screen.dpi / 160f) / scale;
+        // Zero once ads are removed
+        bottom += BannerSpace.HeightPixels / scale;
 
         foreach (RectTransform child in selectionScreen.transform)
         {

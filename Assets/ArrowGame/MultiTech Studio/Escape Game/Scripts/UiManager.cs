@@ -685,7 +685,6 @@ namespace MultiTechStudio.EscapeGame
         {
             SoundManager.Instance.PlaySound("button");
             storePanel.SetActive(true);
-            AdsAdapter.hideBanner();
         }
 
         public void CloseStorePanel()
