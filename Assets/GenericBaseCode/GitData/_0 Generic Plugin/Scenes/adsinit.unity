@@ -8760,7 +8760,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db5d8c52833105e45b282285f5819e3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  justLoadOnDemand: 1
+  justLoadOnDemand: 0
   bannerHandler: {fileID: 7830353783846159260}
   interstitialHandler: {fileID: 1087149839813840215}
   rewardedHandler: {fileID: 5375436469534916643}

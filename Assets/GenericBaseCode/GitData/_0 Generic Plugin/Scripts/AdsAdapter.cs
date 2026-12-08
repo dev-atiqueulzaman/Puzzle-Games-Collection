@@ -53,6 +53,29 @@ public class AdsAdapter : MonoBehaviour
     // Convenience: ads should be hidden whenever either flag is set
     private static bool AdsDisabled => _remove_ads || isSubscribed;
 
+    // Interstitial pacing: none for the first few chances, then at most one per interval
+    private const int FreeInterstitialChances = 3;
+    private const float InterstitialInterval = 90f;
+    private static float lastFullScreenAd = -InterstitialInterval;
+
+    private static bool InterstitialAllowed()
+    {
+        int chances = PlayerPrefs.GetInt("ads_free_chances", 0);
+        if (chances < FreeInterstitialChances)
+        {
+            PlayerPrefs.SetInt("ads_free_chances", chances + 1);
+            return false;
+        }
+        return Time.realtimeSinceStartup - lastFullScreenAd >= InterstitialInterval;
+    }
+
+    private static void MarkFullScreenAd() => lastFullScreenAd = Time.realtimeSinceStartup;
+
+    public static bool isAppOpenReady()
+    {
+        return !AdsDisabled && Instance != null && Instance.IsAppOpenReady();
+    }
+
     private void Awake()
     {
         _remove_ads = Prefs.RemoveAds;
@@ -223,7 +246,7 @@ public class AdsAdapter : MonoBehaviour
 
     public static void showBanner()
     {
-        if (AdsDisabled)
+        if (AdsDisabled || !ConsentController.CanRequestAds)
             return;
         Instance?.ShowBanner();
     }
@@ -250,8 +273,9 @@ public class AdsAdapter : MonoBehaviour
 
     public static void showInterstitial()
     {
-        if (AdsDisabled)
+        if (AdsDisabled || !isInterstitialReady() || !InterstitialAllowed())
             return;
+        MarkFullScreenAd();
         hideBanner();
         Instance?.ShowInterstitial();
     }
@@ -279,11 +303,13 @@ public class AdsAdapter : MonoBehaviour
 
         if (Instance != null && Instance.IsRewardedReady())
         {
+            MarkFullScreenAd();
             hideBanner();
             Instance?.ShowRewarded(() => UnityMainThreadDispatcher.Enqueue(processReward));
         }
         else
         {
+            loadRewardedVideo();
             _self.StartCoroutine(_self.adFailedToShow());
         }
     }
@@ -385,7 +411,7 @@ public class AdsAdapter : MonoBehaviour
     //}
     public static void showInterstitialWithDelayWithCloseEvent(Action closeEvent = null, bool SceneWillChange = false)
     {
-        if (AdsDisabled)
+        if (_self == null || AdsDisabled)
         {
             closeEvent?.Invoke();
             return;
@@ -397,8 +423,15 @@ public class AdsAdapter : MonoBehaviour
             return;
         }
 
+        if (!InterstitialAllowed())
+        {
+            closeEvent?.Invoke();
+            return;
+        }
+
         if (Instance != null && Instance.IsInterstitialReady() && !AdsDisabled)
         {
+            MarkFullScreenAd();
             closeEvent += () =>
             {
                 Debug.Log("interstitial close event invoked after delay");
@@ -412,6 +445,7 @@ public class AdsAdapter : MonoBehaviour
         {
             if (!_self.admobManager.justLoadOnDemand)
             {
+                loadInterstitial();
                 closeEvent?.Invoke();
             }
             else
@@ -515,7 +549,7 @@ public class AdsAdapter : MonoBehaviour
     }
     public static void showRewardedVideoWithDelay(Action processReward = null)
     {
-        if (!_self.canShowinterestitialOrRewarded)
+        if (_self == null || !_self.canShowinterestitialOrRewarded)
         {
             return;
         }
@@ -530,6 +564,7 @@ public class AdsAdapter : MonoBehaviour
         {
             if (!_self.admobManager.justLoadOnDemand)
             {
+                loadRewardedVideo();
                 _self.StartCoroutine(_self.adFailedToShow());
             }
             else

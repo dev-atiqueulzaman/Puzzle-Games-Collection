@@ -1,3 +1,4 @@
+using GoogleMobileAds.Ump.Api;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -37,6 +38,12 @@ namespace MultiTechStudio.EscapeGame
         [SerializeField] private Image vibrationToggleBackground;
         [SerializeField] private RectTransform vibrationToggleHandle;
 
+        [Header("Purchases and Privacy")]
+        [SerializeField] private Button removeAdsButton;
+        [SerializeField] private TextMeshProUGUI removeAdsLabel;
+        [SerializeField] private Button restoreButton;
+        [SerializeField] private Button privacyOptionsButton;
+
         [Header("Animation Settings")]
         [SerializeField] private float toggleAnimationDuration = 0.2f;
 #if MT_DOTWEEN
@@ -51,6 +58,32 @@ namespace MultiTechStudio.EscapeGame
             InitializeToggles();
             SetupButtonListeners();
             versionText.text = "Ver " + Application.version;
+            SetupStoreButtons();
+        }
+
+        private void SetupStoreButtons()
+        {
+            if (removeAdsButton != null) removeAdsButton.onClick.AddListener(HubStore.BuyNoAds);
+            if (restoreButton != null) restoreButton.onClick.AddListener(HubStore.Restore);
+            if (privacyOptionsButton != null)
+                privacyOptionsButton.onClick.AddListener(() => ConsentForm.ShowPrivacyOptionsForm(error =>
+                {
+                    if (error != null) Debug.LogWarning("Privacy options: " + error.Message);
+                }));
+
+            HubStore.Changed += RefreshStoreButtons;
+            HubStore.Connect();
+            RefreshStoreButtons();
+        }
+
+        private void RefreshStoreButtons()
+        {
+            if (removeAdsButton != null) removeAdsButton.gameObject.SetActive(!HubStore.OwnsNoAds);
+            if (removeAdsLabel != null) removeAdsLabel.text = ("Remove Ads " + HubStore.Price).Trim();
+            // Only users in regions that require it get the consent form again
+            if (privacyOptionsButton != null)
+                privacyOptionsButton.gameObject.SetActive(
+                    ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required);
         }
 
         private void InitializeToggles()
@@ -258,6 +291,7 @@ namespace MultiTechStudio.EscapeGame
 
         void OnDestroy()
         {
+            HubStore.Changed -= RefreshStoreButtons;
             if (soundToggle != null)
             {
                 soundToggle.onValueChanged.RemoveListener(OnSoundToggleChanged);

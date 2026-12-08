@@ -145,6 +145,8 @@ public class AppOpenAdController : MonoBehaviour
         }
     }
 
+    private DateTime backgroundedAt = DateTime.UtcNow;
+
     private void OnAppStateChanged(AppState state)
     {
         if (skipFirstTime)
@@ -156,6 +158,13 @@ public class AppOpenAdController : MonoBehaviour
             return;
         }
         Debug.Log("App State changed to : " + state);
+
+        // App-open ads only after the player has really been away
+        if (state == AppState.Background)
+        {
+            backgroundedAt = DateTime.UtcNow;
+            return;
+        }
         if (!AdsAdapter.canShowAppOpen || tryingToShowAd)
         {
             return;
@@ -167,9 +176,20 @@ public class AppOpenAdController : MonoBehaviour
             //ShowAd();
 
             //*123 OnAppStateChanged is not guaranteed to run on the main thread.
-            tryingToShowAd = true;
-            UnityMainThreadDispatcher.Enqueue(() => AdsAdapter.showAppOpenWithDelay());
-            AdsAdapter._self.canShowinterestitialOrRewarded = false;
+            if ((DateTime.UtcNow - backgroundedAt).TotalSeconds < 30) return;
+
+            UnityMainThreadDispatcher.Enqueue(() =>
+            {
+                // Only block other ads when an app-open ad will really be shown
+                if (!AdsAdapter.isAppOpenReady())
+                {
+                    AdsAdapter.loadAppOpen();
+                    return;
+                }
+                tryingToShowAd = true;
+                AdsAdapter._self.canShowinterestitialOrRewarded = false;
+                AdsAdapter.showAppOpenWithDelay();
+            });
 
             //AdsAdapter.showAppOpenWithDelay();
         }
