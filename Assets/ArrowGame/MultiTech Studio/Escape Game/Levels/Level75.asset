@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a22f21079f6d4c89bfc971ba7d3c718, type: 3}
-  m_Name: Level75
+  m_Name: _Level75
   m_EditorClassIdentifier: 
   levelName: Level75
   grid:
@@ -2100,5 +2100,5 @@ MonoBehaviour:
   arrowCount: 118
   dotsCount: 1176
   totalPathPoints: 1133
-  coinsEarned: 10
+  coinsEarned: 25
   levelDifficulty: 2

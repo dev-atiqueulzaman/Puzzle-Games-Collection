@@ -84,8 +84,7 @@ namespace MultiTechStudio.EscapeGame
 
             if (autoLoadOnPlay && levels != null && levels.Count > 0)
             {
-                var idx = Mathf.Clamp(currentLevelIndex, 0, levels.Count - 1);
-                LoadLevel(idx);
+                LoadLevel(currentLevelIndex);
             }
             if (uiManager != null)
                 onLevelWin.AddListener(uiManager.LevelComplete);
@@ -117,16 +116,10 @@ namespace MultiTechStudio.EscapeGame
                 Debug.LogWarning("[LevelManager] No LevelAsset assigned.");
                 return;
             }
-            if (index < 0 || index >= levels.Count)
-            {
-                index = Random.Range(15, levels.Count);
-                currentLevelIndex = index;
-                FirebaseManager.LogEvent("arrow_random_level_" + currentLevelIndex);
-                Debug.Log($"Playing Random Level.");
-            }
-
+            // The level number keeps rising past the last board; a saved random board is shown for it
+            index = Mathf.Max(index, 0);
             currentLevelIndex = index;
-            var level = levels[index];
+            var level = levels[ResolveAssetIndex(index)];
             if (!level) { Debug.Log("[LevelManager] LevelAsset is null."); return; }
 
             if (!GridManager.I)
@@ -147,6 +140,22 @@ namespace MultiTechStudio.EscapeGame
             winCoinAmount = level.coinsEarned;
             Invoke(nameof(ClearGrid), 0.5f);
         }
+        private int ResolveAssetIndex(int levelIndex)
+        {
+            if (levelIndex < levels.Count) return levelIndex;
+
+            if (PlayerPrefs.GetInt("RandomLevelFor", -1) == levelIndex)
+            {
+                int saved = PlayerPrefs.GetInt("RandomLevelAsset", -1);
+                if (saved >= 0 && saved < levels.Count) return saved;
+            }
+
+            int picked = Random.Range(levels.Count > 15 ? 15 : 0, levels.Count);
+            PlayerPrefs.SetInt("RandomLevelFor", levelIndex);
+            PlayerPrefs.SetInt("RandomLevelAsset", picked);
+            return picked;
+        }
+
         private void ClearGrid()
         {
             GridManager.I.DeleteNotUsedDots();
@@ -194,12 +203,8 @@ namespace MultiTechStudio.EscapeGame
             line.headZ = def.headZ;
             line.hitColor = def.hitColor;
             line.autoRunToEnd = autoRunToEnd;
-            var lr = line.GetComponent<LineRenderer>();
-            if (lr)
-            {
-                if (lr.material && lr.material.HasProperty("_Color")) lr.material.color = def.lineColor;
-                else { lr.startColor = def.lineColor; lr.endColor = def.lineColor; }
-            }
+            var lr = line.RenderedLine;
+            if (lr) ArrowLine.TintLineRenderer(lr, def.lineColor);
 
             line.nodes = nodeDots;
 
@@ -251,20 +256,30 @@ namespace MultiTechStudio.EscapeGame
             ArrowLine selectedLine = validLines[selectedIndex];
             Debug.Log($"[LevelManager] FindLineCanBeRemove: selected '{selectedLine.name}' at valid index {selectedIndex}.");
             selectedLine.BlinkArrowLine();
+            var drawn = selectedLine.RenderedLine;
+            if (cameraController != null && drawn != null && drawn.positionCount > 0)
+                cameraController.PlayHintZoom(drawn.GetPosition(drawn.positionCount - 1));
             return true;
         }
         public void ShowGrid()
         {
-            if (_spawnedLines.Count <= 0) return;
-            int _total = 0;
-            int _max = Mathf.Clamp(Random.Range(4, 15), 1, _spawnedLines.Count);
+            foreach (ArrowLine line in _spawnedLines)
+                if (line) line.ShowGrid();
+        }
+
+        // Magic Wand: a random arrow that can leave right now
+        public ArrowLine FindNextRemovableLine(HashSet<ArrowLine> exclude = null)
+        {
+            var valid = new List<ArrowLine>();
             foreach (ArrowLine line in _spawnedLines)
             {
-                _total++;
-                if (_total >= _max) return;
-                line.ShowGrid();
+                if (!line || (exclude != null && exclude.Contains(line))) continue;
+                if (line.CanAcceptTap && line.CanBeRemove()) valid.Add(line);
             }
+            return valid.Count == 0 ? null : valid[Random.Range(0, valid.Count)];
         }
+
+        public void NotifyBoosterUsed() { }
 
 
         public void ReloadLevel()
@@ -276,9 +291,7 @@ namespace MultiTechStudio.EscapeGame
         public void IncreaseLevelNumber()
         {
             if (levels == null || levels.Count == 0) return;
-            int next = currentLevelIndex + 1;
-            if (next >= levels.Count) next = 0;
-            currentLevelIndex = next;
+            currentLevelIndex = currentLevelIndex + 1;
         }
         public void LoadNextLevel()
         {
@@ -338,12 +351,13 @@ namespace MultiTechStudio.EscapeGame
                 _spawnedLines.Remove(line);
                 if (_spawnedLines.Count == 0)
                 {
+                    // Grid dots ripple and confetti first, then the win panel
+                    GridManager.I?.AnimateDotsOnLevelComplete();
                     uiManager.PlayConfity();
-                    Invoke(nameof(CallComplete), 2f);
+                    Invoke(nameof(CallComplete), 1.2f);
                 }
 
             }
-            SoundManager.Instance.PlaySound("whoosh");
         }
 
         void CallComplete()
@@ -356,8 +370,6 @@ namespace MultiTechStudio.EscapeGame
         {
             if (uiManager != null)
                 uiManager.RemoveLife();
-
-            SoundManager.Instance.PlaySound("block");
         }
     }
 }

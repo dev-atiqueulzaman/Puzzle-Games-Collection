@@ -54,6 +54,9 @@ namespace MultiTechStudio.EscapeGame
 
         private LevelState previousLevelState;
 
+        [Tooltip("Eraser animation shown over the arrow it removes.")]
+        public GameObject eraserVisualPrefab;
+
         private const string HintCountKey = "HintCount";
         private const string GridCountKey = "GridCount";
         public const string DestroyerCountKey = "DestroyerCount";

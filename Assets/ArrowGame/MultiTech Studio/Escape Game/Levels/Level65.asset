@@ -1748,5 +1748,5 @@ MonoBehaviour:
   arrowCount: 95
   dotsCount: 1000
   totalPathPoints: 965
-  coinsEarned: 10
+  coinsEarned: 25
   levelDifficulty: 2

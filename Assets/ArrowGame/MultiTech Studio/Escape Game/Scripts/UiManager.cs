@@ -347,7 +347,6 @@ namespace MultiTechStudio.EscapeGame
             //    if (particles != null) particles.Play();
             //}
 
-            GridManager.I?.AnimateDotsOnLevelComplete();
             levelManager?.IncreaseLevelNumber();
             levelManager.levelState = LevelState.Completed;
             // Pay immediately so leaving from the win screen does not lose the reward
