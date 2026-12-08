@@ -100,6 +100,7 @@ public class GameSelectionController : MonoBehaviour
 
     private void Start()
     {
+        DailyQuests.EnsureToday();
         ApplySafeArea();
 
         if (introShown)
@@ -179,7 +180,25 @@ public class GameSelectionController : MonoBehaviour
             OnSettingBack();
             return true;
         }
+        if (currentBottomTab != BottomTab.Home)
+        {
+            SelectBottomTab(BottomTab.Home);
+            return true;
+        }
         return false;
+    }
+
+    private const float BottomBarHeight = 200f;
+
+    // A reward window closed with its own X button: move the bar back to Home
+    private void LateUpdate()
+    {
+        if (currentBottomTab == BottomTab.Home || rewardsSystem == null || settingScreen.activeSelf) return;
+        if (rewardsSystem.DailyRewardsWindow.gameObject.activeSelf
+            || rewardsSystem.QuestWindow.gameObject.activeSelf
+            || rewardsSystem.SpinWheelWindow.gameObject.activeSelf) return;
+
+        SelectBottomTab(BottomTab.Home);
     }
 
     // Keeps the header clear of notches and the game list clear of the banner ad
@@ -201,7 +220,7 @@ public class GameSelectionController : MonoBehaviour
         {
             if (child.name == "CategoryListScrollRect")
             {
-                child.offsetMin += new Vector2(0f, bottom);
+                child.offsetMin += new Vector2(0f, bottom + (homeButton != null ? BottomBarHeight : 0f));
                 child.offsetMax -= new Vector2(0f, top);
             }
             else
@@ -209,6 +228,10 @@ public class GameSelectionController : MonoBehaviour
                 child.anchoredPosition -= new Vector2(0f, top);
             }
         }
+
+        // Home button -> Background -> BottomBar
+        if (homeButton != null)
+            ((RectTransform)homeButton.transform.parent.parent).anchoredPosition += new Vector2(0f, bottom);
     }
 
     public void OnSettingBtn()

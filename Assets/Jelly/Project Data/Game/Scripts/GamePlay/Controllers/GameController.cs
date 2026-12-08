@@ -75,6 +75,7 @@ namespace Watermelon.JellyMerge
             UIController.ShowPage<UIComplete>();
 
             CurrentLevelIndex++;
+            global::DailyQuests.ReportWin("jelly");
             SaveController.MarkAsSaveIsRequired();
 
             if (CurrentLevelIndex < 2)

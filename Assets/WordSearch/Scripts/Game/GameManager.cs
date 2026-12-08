@@ -579,6 +579,7 @@ namespace BBG.WordSearch
 			int keysAwarded		= (ActiveLevelIndex == ActiveCategoryInfo.levelFiles.Count - 1 || awardKeyEveryLevel) ? 1 : 0;
 
 			global::DataSaver.AddCoins(coinsAwarded);
+			global::DailyQuests.ReportWin("word");
 			Keys	+= keysAwarded;
 
 			// Show the level complete popup

@@ -357,6 +357,7 @@ namespace BrickFlow
 
             int levelIndex = currentSession.DisplayLevelIndex;
             currentSession.SetLevelIndex(levelIndex + 1);
+            global::DailyQuests.ReportWin("brick");
 
             BrickLevelController.InvokeScenario(BrickLevelScenario.LevelCompleted);
         }

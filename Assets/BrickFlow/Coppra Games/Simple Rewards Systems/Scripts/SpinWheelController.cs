@@ -18,6 +18,9 @@ namespace CoppraGames
             public int count;
         }
 
+        // Main menu copy: pays shared coins and has its own free spin timer
+        public bool hubMode;
+
         public RewardItem[] rewards;
         public RewardItemComponent[] rewardItemComponents;
 
@@ -41,6 +44,7 @@ namespace CoppraGames
 
         // ------------------ Free spin cooldown ------------------
         private const string LastFreeSpinPrefKey = "last_free_spin_ticks_utc";
+        private string SpinKey => hubMode ? "hub_" + LastFreeSpinPrefKey : LastFreeSpinPrefKey;
         private static readonly TimeSpan FreeSpinCooldown = TimeSpan.FromHours(24);
 
         private void Awake()
@@ -60,7 +64,7 @@ namespace CoppraGames
         public bool IsFreeSpinAvailable()
         {
             long lastSpinTicks = 0;
-            long.TryParse(PlayerPrefs.GetString(LastFreeSpinPrefKey, "0"), out lastSpinTicks);
+            long.TryParse(PlayerPrefs.GetString(SpinKey, "0"), out lastSpinTicks);
             if (lastSpinTicks <= 0)
                 return true; // never used a free spin before
 
@@ -72,7 +76,7 @@ namespace CoppraGames
         public TimeSpan GetTimeUntilNextFreeSpin()
         {
             long lastSpinTicks = 0;
-            long.TryParse(PlayerPrefs.GetString(LastFreeSpinPrefKey, "0"), out lastSpinTicks);
+            long.TryParse(PlayerPrefs.GetString(SpinKey, "0"), out lastSpinTicks);
             if (lastSpinTicks <= 0)
                 return TimeSpan.Zero;
 
@@ -85,7 +89,7 @@ namespace CoppraGames
         {
             freeSpinBtn.SetActive(false);
             spinOnVideoBtn.SetActive(true);
-            PlayerPrefs.SetString(LastFreeSpinPrefKey, DateTime.UtcNow.Ticks.ToString());
+            PlayerPrefs.SetString(SpinKey, DateTime.UtcNow.Ticks.ToString());
             PlayerPrefs.Save();
         }
 
@@ -236,7 +240,11 @@ namespace CoppraGames
                 }
                 Debug.Log("actualRewardIndex " + actualRewardIndex);
                 RewardItem rewardItem = rewards[actualRewardIndex];
-                if (rewardItem != null)
+                if (rewardItem != null && hubMode)
+                {
+                    global::DataSaver.AddCoins(rewardItem.count);
+                }
+                else if (rewardItem != null)
                 {
                     switch (rewardItem.rewardType)
                     {

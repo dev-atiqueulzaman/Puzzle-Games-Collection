@@ -294,6 +294,7 @@ namespace MultiTechStudio.EscapeGame
             {
                 // The base reward was already paid at win time; the ad adds it once more
                 AddCoins(levelManager.winCoinAmount);
+            DailyQuests.ReportWin("arrow");
                 levelManager.LoadNextLevel();
                 flyMoney.FlyMoney();
                 if (levelCompleteRvButton)

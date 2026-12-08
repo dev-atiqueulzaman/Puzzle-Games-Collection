@@ -21,7 +21,7 @@ namespace CoppraGames
         void Awake()
         {
             instance = this;
-            if (AdsAdapter._remove_ads)
+            if (AdsAdapter._remove_ads && removeAdsBtn)
             { 
                 removeAdsBtn.SetActive(false);
             }

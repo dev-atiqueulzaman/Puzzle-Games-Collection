@@ -295,6 +295,8 @@ namespace BlockPuzzleGameToolkit.Scripts.Gameplay
         private void SetWin()
         {
             GrantAdventureLevelReward();
+            // Daily quest counter (this assembly cannot reference DailyQuests)
+            PlayerPrefs.SetInt("wins_block", PlayerPrefs.GetInt("wins_block", 0) + 1);
             GameDataManager.UnlockLevel(currentLevel + 1);
             EventManager.GameStatus = EGameState.PreWin;
         }

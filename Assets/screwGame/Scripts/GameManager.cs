@@ -289,6 +289,7 @@ public class GameManager : MonoBehaviour
 		// Save progress and pay right away, so leaving during the celebration keeps both
 		wonLevel = PlayerPrefs.GetInt("ScrewCurrentLevel", 0);
 		PlayerPrefs.SetInt("ScrewCurrentLevel", wonLevel + 1);
+		DailyQuests.ReportWin("screw");
 		bool payReward = !skipNextReward;
 		skipNextReward = false;
 		if (payReward)

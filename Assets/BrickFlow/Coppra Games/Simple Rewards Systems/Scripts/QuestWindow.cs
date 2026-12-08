@@ -88,7 +88,9 @@ namespace CoppraGames
             QuestManager.Quest quest = questItem.GetQuest();
             if(quest != null)
             {
+                if (QuestManager.instance.IsQuestClaimed(quest.index)) return;
                 QuestManager.instance.ClaimQuest(quest.index, true);
+                if (QuestManager.instance.hubMode) global::DataSaver.AddCoins(quest.rewards.count);
                 StartCoroutine(_ShowRewardClaiming(quest.rewards));
                 this.Refresh();
             }
@@ -98,7 +100,11 @@ namespace CoppraGames
         public void GoQuest(QuestItem questItem)
         {
             QuestManager.Quest quest = questItem.GetQuest();
-            if (quest != null)
+            if (quest != null && QuestManager.instance.hubMode)
+            {
+                AppShell.LoadScene(quest.sceneName);
+            }
+            else if (quest != null)
             {
 
                 switch (quest.goal)

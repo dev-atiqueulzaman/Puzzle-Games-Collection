@@ -268,6 +268,7 @@ public class LevelManager : MonoBehaviour
         CurrentState = State.Over;
 
         ResourceManager.CompleteLevel(GameMode, Level.no);
+        DailyQuests.ReportWin("water");
         LevelCompleted?.Invoke();
     }
 

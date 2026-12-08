@@ -81,6 +81,7 @@ namespace CoppraGames
                 if (GameIcon && _quest.iconSprite)
                 {
                     GameIcon.sprite = _quest.iconSprite;
+                    GameIcon.preserveAspect = true;
                 }
 
                 if (gameName)
