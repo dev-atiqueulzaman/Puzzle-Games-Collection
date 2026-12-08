@@ -34,6 +34,30 @@ public class LevelManager : MonoBehaviour
 
     private bool CanUseBooster => CurrentState == State.Playing && !IsTransfer;
 
+    public const int UndoCost = 10;
+    public const int HintCost = 25;
+    public const int ExtraTubeCost = 100;
+    public const int RemoveColorCost = 150;
+
+    public int FreeUndosLeft { get; private set; } = 3;
+
+    // Pays with coins, or offers a rewarded ad for one use when the player cannot afford it
+    private void PayThen(int cost, Action use)
+    {
+        if (ResourceManager.Coins >= cost)
+        {
+            ResourceManager.Coins -= cost;
+            use();
+            return;
+        }
+
+        AdsAdapter.showRewardedVideoWithDelay(() =>
+        {
+            if (this != null && CanUseBooster)
+                use();
+        });
+    }
+
     
     private void Awake()
     {
@@ -65,6 +89,21 @@ public class LevelManager : MonoBehaviour
         if (!CanUseBooster || _undoStack.Count <= 0)
             return;
 
+        if (FreeUndosLeft > 0)
+        {
+            FreeUndosLeft--;
+            UndoLastMove();
+            return;
+        }
+
+        PayThen(UndoCost, UndoLastMove);
+    }
+
+    private void UndoLastMove()
+    {
+        if (_undoStack.Count <= 0)
+            return;
+
         var moveData = _undoStack.Pop();
         moveData.FromHolder.RestoreState(moveData.FromHolderState);
         moveData.ToHolder.RestoreState(moveData.ToHolderState);
@@ -80,6 +119,11 @@ public class LevelManager : MonoBehaviour
         if (!CanUseBooster)
             return;
 
+        PayThen(ExtraTubeCost, AddExtraTube);
+    }
+
+    private void AddExtraTube()
+    {
         var positions = PositionsForHolders(_holders.Count + 1, out var width).ToList();
         _camera.orthographicSize = 0.5f * width * Screen.height / Screen.width;
 
@@ -107,8 +151,11 @@ public class LevelManager : MonoBehaviour
         if (move == null)
             return;
 
-        StartCoroutine(PulseHolder(move.Value.from));
-        StartCoroutine(PulseHolder(move.Value.to));
+        PayThen(HintCost, () =>
+        {
+            StartCoroutine(PulseHolder(move.Value.from));
+            StartCoroutine(PulseHolder(move.Value.to));
+        });
     }
 
     private (Holder from, Holder to)? FindHintMove()
@@ -151,7 +198,8 @@ public class LevelManager : MonoBehaviour
         if (!CanUseBooster)
             return;
 
-        _removeColorMode = true;
+        // Tapping the button again cancels; coins are taken only once a colour is picked
+        _removeColorMode = !_removeColorMode;
     }
 
     private void RemoveColorFromBoard(int groupId)
@@ -190,7 +238,10 @@ public class LevelManager : MonoBehaviour
         {
             _removeColorMode = false;
             if (holder.TopLiquid != null)
-                RemoveColorFromBoard(holder.TopLiquid.GroupId);
+            {
+                var groupId = holder.TopLiquid.GroupId;
+                PayThen(RemoveColorCost, () => RemoveColorFromBoard(groupId));
+            }
             return;
         }
 
