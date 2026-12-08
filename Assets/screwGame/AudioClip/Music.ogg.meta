@@ -1,10 +1,23 @@
 fileFormatVersion: 2
 guid: 562d8231b63674244b009c4ff914ff62
-timeCreated: 1709447500
-licenseType: Free
-NativeFormatImporter:
+AudioImporter:
   externalObjects: {}
-  mainObjectFileID: 8300000
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 2
+    sampleRateSetting: 0
+    sampleRateOverride: 0
+    compressionFormat: 1
+    quality: 0.5
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
