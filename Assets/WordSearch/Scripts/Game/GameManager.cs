@@ -580,6 +580,7 @@ namespace BBG.WordSearch
 
 			global::DataSaver.AddCoins(coinsAwarded);
 			global::DailyQuests.ReportWin("word");
+			global::WinFx.Confetti();
 			Keys	+= keysAwarded;
 
 			// Show the level complete popup
@@ -701,6 +702,8 @@ namespace BBG.WordSearch
 		/// </summary>
 		private void ShowGameScreen()
 		{
+			global::WinFx.ShowTipOnce("word_tutorial_shown", "Swipe across the letters to mark a word.\nFind every word in the list to win.");
+
 			NumLevelsTillAd++;
 			//Debug.LogError("ShowInterestitialHere");
 			//if (NumLevelsTillAd >= numLevelsBetweenAds)

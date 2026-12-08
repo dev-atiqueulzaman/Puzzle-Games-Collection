@@ -15,15 +15,14 @@ public class GamePlayPanel : ShowHidable
     {
         _lvlTxt.text = $"LEVEL {LevelManager.Instance.Level.no}";
 
-        //if(LevelManager.Instance.Level.no == 1)
-        //{
-            txtTutorial.gameObject.SetActive(true);
-        //}
-        // else
-        // {
-        //     txtTutorial.gameObject.SetActive(false);
-        // }
-        //Debug.Log("Level :" + LevelManager.Instance.Level.no);
+        // Only on the very first visit
+        bool firstTime = PlayerPrefs.GetInt("water_tutorial_shown", 0) == 0;
+        txtTutorial.gameObject.SetActive(firstTime);
+        if (firstTime)
+        {
+            PlayerPrefs.SetInt("water_tutorial_shown", 1);
+            PlayerPrefs.Save();
+        }
     }
 
     public void OnClickUndo()

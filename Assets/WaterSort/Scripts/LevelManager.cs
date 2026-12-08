@@ -269,6 +269,7 @@ public class LevelManager : MonoBehaviour
 
         ResourceManager.CompleteLevel(GameMode, Level.no);
         DailyQuests.ReportWin("water");
+        WinFx.Confetti();
         LevelCompleted?.Invoke();
     }
 

@@ -24,6 +24,8 @@ namespace BBG.WordSearch
 		[SerializeField] private TextMeshProUGUI		coinRewardAmountText	= null;
 		[SerializeField] private Text		keyRewardAmountText		= null;
 
+		private Button doubleButton;
+
 		#endregion
 
 		#region Public Methods
@@ -54,6 +56,35 @@ namespace BBG.WordSearch
 
 			coinRewardAmountText.text	= "x " + coinsAwarded;
 			keyRewardAmountText.text	= "x " + keyAwarded;
+
+			SetupDoubleButton(coinsAwarded);
+		}
+
+		private void SetupDoubleButton(int coins)
+		{
+			if (doubleButton == null)
+			{
+				doubleButton = global::WinFx.AddButton(transform, "Watch ad: x2 coins", new Vector2(600f, 120f));
+				RectTransform rect = (RectTransform)doubleButton.transform;
+				rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+				rect.anchoredPosition = new Vector2(0f, 330f);
+			}
+
+			doubleButton.gameObject.SetActive(coins > 0);
+			doubleButton.interactable = true;
+			doubleButton.onClick.RemoveAllListeners();
+			doubleButton.onClick.AddListener(() =>
+			{
+				doubleButton.interactable = false;
+				AdsAdapter.showRewardedVideoWithDelay(() =>
+				{
+					global::DataSaver.AddCoins(coins);
+					coinRewardAmountText.text = "x " + (coins * 2);
+					if (coinAmountText != null)
+						coinAmountText.text = GameManager.Instance.Coins.ToString();
+					doubleButton.gameObject.SetActive(false);
+				});
+			});
 		}
 
 		#endregion

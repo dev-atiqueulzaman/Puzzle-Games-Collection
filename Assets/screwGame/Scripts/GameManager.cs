@@ -121,6 +121,8 @@ public class GameManager : MonoBehaviour
 			musicToggle.onValueChanged.AddListener(OnMusicToggleChanged);
 
         versionText.text = "Ver " + Application.version;
+
+		WinFx.ShowTipOnce("screw_tutorial_shown", "Tap a screw, then tap an empty hole to move it.\nFree all the pieces before time runs out.");
     }
 
 	private void OnDestroy()
@@ -134,6 +136,10 @@ public class GameManager : MonoBehaviour
 
 	private void Update()
 	{
+		// Hold the timer and board input while the how-to-play card is open
+		if (WinFx.TipOpen)
+			return;
+
 		if (SettingsPanel.activeSelf)
 		{
 			Time.timeScale = 0f;

@@ -10,6 +10,7 @@ public static class DailyQuests
 
     public static void ReportWin(string game)
     {
+        WinFx.Vibrate();
         EnsureToday();
         PlayerPrefs.SetInt("wins_" + game, PlayerPrefs.GetInt("wins_" + game, 0) + 1);
         PlayerPrefs.Save();
