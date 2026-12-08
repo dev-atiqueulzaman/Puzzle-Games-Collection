@@ -115,7 +115,7 @@ namespace BrickFlow
             {
                 FirebaseManager.LogEvent("vid_double_reward");
                 int tempReward = currentReward.Amount;
-                int newReward = tempReward * 2;
+                int newReward = tempReward; // base is paid separately, so the total is double
 
                 Tween.DoFloat(tempReward, tempReward + newReward, 0.6f, (value) =>
                 {

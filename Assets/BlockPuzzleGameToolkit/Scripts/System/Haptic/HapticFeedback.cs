@@ -68,7 +68,7 @@ namespace BlockPuzzleGameToolkit.Scripts.System.Haptic
 
         private static bool IsVibrationEnabled()
         {
-            return PlayerPrefs.HasKey(VibrationPrefKey) && PlayerPrefs.GetFloat(VibrationPrefKey) > 0;
+            return PlayerPrefs.GetInt("HAPTIC_STATE", 1) == 1 && PlayerPrefs.GetFloat(VibrationPrefKey, 1f) > 0;
         }
     }
 }

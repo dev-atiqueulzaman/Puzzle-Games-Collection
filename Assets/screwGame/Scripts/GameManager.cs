@@ -29,6 +29,10 @@ public class GameManager : MonoBehaviour
 
 	private bool rewardAdClaimed;
 
+	// Set when a won level is replayed, so the same level cannot be farmed for coins
+	private static bool skipNextReward;
+	private int wonLevel = -1;
+
 	[Header("Sound Toggle")]
 	[SerializeField] private Toggle soundToggle;
 	[SerializeField] private Image soundToggleBackground;
@@ -117,6 +121,8 @@ public class GameManager : MonoBehaviour
 			musicToggle.onValueChanged.AddListener(OnMusicToggleChanged);
 
         versionText.text = "Ver " + Application.version;
+
+		WinFx.ShowTipOnce("screw_tutorial_shown", "Tap a screw, then tap an empty hole to move it.\nFree all the pieces before time runs out.");
     }
 
 	private void OnDestroy()
@@ -130,6 +136,10 @@ public class GameManager : MonoBehaviour
 
 	private void Update()
 	{
+		// Hold the timer and board input while the how-to-play card is open
+		if (WinFx.TipOpen)
+			return;
+
 		if (SettingsPanel.activeSelf)
 		{
 			Time.timeScale = 0f;
@@ -237,20 +247,23 @@ public class GameManager : MonoBehaviour
 			return;
 		}
 		TimeSpan timeSpan = TimeSpan.FromSeconds(targetTime);
-		//TimerText.text = timeSpan.Minutes.ToString("00") + ":" + timeSpan.Seconds.ToString("00");
+		if (TimerText != null)
+		{
+			TimerText.text = timeSpan.Minutes.ToString("00") + ":" + timeSpan.Seconds.ToString("00");
+			TimerText.color = targetTime <= 10f ? Color.red : Color.white;
+		}
 	}
 
 	private void LoadCurrentLevel()
 	{
 		//BackGroundImage.sprite = BackGrounds[PlayerPrefs.GetInt("CurrentBG", 0)];
 		int num = PlayerPrefs.GetInt("ScrewCurrentLevel", 0);
-		levelText.text = "Level " + (num + 1).ToString();
-
 		if (num >= Levels.Count)
 		{
 			PlayerPrefs.SetInt("ScrewCurrentLevel", 0);
 			num = 0;
 		}
+		levelText.text = "Level " + (num + 1).ToString();
 		MonoBehaviour.print(num);
 		UnityEngine.Object.Instantiate(Levels[num]);
         FirebaseManager.LogEvent("screw_levelstart_" + num);
@@ -279,28 +292,36 @@ public class GameManager : MonoBehaviour
 
 	private IEnumerator ShowWinPanel()
 	{
+		// Save progress and pay right away, so leaving during the celebration keeps both
+		wonLevel = PlayerPrefs.GetInt("ScrewCurrentLevel", 0);
+		PlayerPrefs.SetInt("ScrewCurrentLevel", wonLevel + 1);
+		DailyQuests.ReportWin("screw");
+		bool payReward = !skipNextReward;
+		skipNextReward = false;
+		if (payReward)
+			DataSaver.AddCoins(LevelCompleteCoinReward);
+		PlayerPrefs.Save();
+
 		UnityEngine.Object.Instantiate(WinVfx);
 		PlayClip(WinSound);
 		yield return new WaitForSeconds(1.5f);
 		WinPanel.SetActive(value: true);
 
-		GrantLevelCompleteReward();
+		ShowLevelCompleteReward(payReward);
 
-        int num = PlayerPrefs.GetInt("ScrewCurrentLevel", 0);
-        FirebaseManager.LogEvent("screw_levelComplete_" + num);
+        FirebaseManager.LogEvent("screw_levelComplete_" + wonLevel);
         StartCoroutine(ShowInterestitial());
     }
 
-	private void GrantLevelCompleteReward()
+	private void ShowLevelCompleteReward(bool paid)
 	{
 		rewardAdClaimed = false;
 
-		DataSaver.AddCoins(LevelCompleteCoinReward);
 		RewardsAmountText.text = "+" + LevelCompleteCoinReward;
 		CoinsBalanceText.text = DataSaver.GetCoins().ToString();
 
-		RewardsPanel.SetActive(true);
-		DoubleRewardButton.gameObject.SetActive(true);
+		RewardsPanel.SetActive(paid);
+		DoubleRewardButton.gameObject.SetActive(paid);
 		DoubleRewardButton.interactable = true;
 	}
 
@@ -322,8 +343,7 @@ public class GameManager : MonoBehaviour
 
 			DoubleRewardButton.gameObject.SetActive(false);
 
-			int num = PlayerPrefs.GetInt("ScrewCurrentLevel", 0);
-			FirebaseManager.LogEvent("screw_2x_reward_" + num);
+			FirebaseManager.LogEvent("screw_2x_reward_" + wonLevel);
 		});
 	}
 
@@ -337,12 +357,17 @@ public class GameManager : MonoBehaviour
 	public void NextLevelBtn()
 	{
 		//PlayerPrefs.SetInt("CurrentBG", UnityEngine.Random.Range(0, BackGrounds.Length));
-		PlayerPrefs.SetInt("ScrewCurrentLevel", PlayerPrefs.GetInt("ScrewCurrentLevel", 0) + 1);
+		// Progress was already saved when the level was won
 		SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 	}
 
 	public void ReplayLevelBtn()
 	{
+		if (wonLevel >= 0)
+		{
+			PlayerPrefs.SetInt("ScrewCurrentLevel", wonLevel);
+			skipNextReward = true;
+		}
 		SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 	}
 

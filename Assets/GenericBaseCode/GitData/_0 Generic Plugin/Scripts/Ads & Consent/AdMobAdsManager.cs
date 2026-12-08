@@ -40,12 +40,28 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
     {
 
 //#if USE_ADMOB
+        // No ad requests until the consent flow allows them
+        if (!ConsentController.CanRequestAds) return;
+
         MobileAds.Initialize(initStatus => {
 
             if (!AdsAdapter._remove_ads)
             {
                 bannerHandler.LoadAd();
             }
+            // Preload so ads are ready when the player reaches them
+            UnityMainThreadDispatcher.Enqueue(() =>
+            {
+                if (!justLoadOnDemand)
+                {
+                    rewardedHandler.LoadAd();
+                    if (!AdsAdapter._remove_ads)
+                    {
+                        interstitialHandler.LoadAd();
+                        appOpenAdHandler.LoadAd();
+                    }
+                }
+            });
             //LoadInterstitial();
             //interstitialHandler.LoadAd();
             //rewardedHandler.LoadAd();

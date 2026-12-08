@@ -53,7 +53,6 @@ namespace BrickFlow
 
             BrickUIController.OnPageOpened(this);
 
-            AdsAdapter.hideBanner();
             //AdsManager.HideBanner();
         }
 

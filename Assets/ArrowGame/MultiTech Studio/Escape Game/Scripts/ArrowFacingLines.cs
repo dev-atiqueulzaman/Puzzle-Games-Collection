@@ -9,20 +9,12 @@ namespace MultiTechStudio.EscapeGame
         [Header("Visuals")]
         [SerializeField] private Color lineColor = new Color(0.05f, 0.45f, 0.85f, 0.5f); // blue-ish
         private float lineWidth = 0.2f;
-        private int range = 1;                 // how many grid-lines forward to show
-        private float cellSize = 1f;           // grid cell spacing in world units
-        private float lineLength = 160f;        // how far lines extend (half-length in each direction)
+        [Tooltip("Fallback stripe half-length (world units) used only when no GridManager is present in the scene.")]
+        private float fallbackLineLength = 6f;
         [SerializeField] private Transform linesParent;         // optional parent for created lines
-
-        // If true, stop drawing stripes when FindDotByGrid returns null for that probe coordinate.
-        private bool stopOnMissingDot = true;
 
         // Prefabless: we'll create LineRenderers at runtime
         List<LineRenderer> activeLines = new List<LineRenderer>();
-
-        public System.Func<Vector2Int, bool> DotExistsAtGrid = null;
-        // If you have a FindDotByGrid method, you can set:
-        // facingLines.DotExistsAtGrid = (g) => FindDotByGrid(g) != null;
 
         public void ShowFacingLines(Vector3 headWorldPos, Vector2Int rawFacingDir)
         {
@@ -34,45 +26,48 @@ namespace MultiTechStudio.EscapeGame
             if (dir == Vector2Int.zero) return;
 
             bool facingAlongX = Mathf.Abs(dir.x) == 1; // true => moving along X (left/right)
-            float y = headWorldPos.z; // store constant height coord
 
-            for (int step = 1; step <= range; step++)
+            Vector3 start, end;
+            var grid = GridManager.I;
+            if (grid != null)
             {
-                // compute probe grid coord (assuming head is at grid center: step * dir)
-                Vector2Int probeGrid = new Vector2Int(Mathf.RoundToInt(headWorldPos.x), Mathf.RoundToInt(headWorldPos.y)
-                );
-                Vector3 center = headWorldPos;
+                // Clip the stripe to the grid's actual world extent so it never spills past the
+                // board/screen, instead of a fixed length picked without regard to grid size.
+                Vector3 minWorld = grid.GridToWorld(new Vector2Int(0, 0));
+                Vector3 maxWorld = grid.GridToWorld(new Vector2Int(grid.width - 1, grid.height - 1));
+                float pad = grid.spacing * 0.5f;
 
-                if (stopOnMissingDot && DotExistsAtGrid != null)
+                if (facingAlongX)
                 {
-                    if (!DotExistsAtGrid(probeGrid))
-                    {
-                        // stop drawing further stripes in this direction
-                        break;
-                    }
-                }
-
-                // Build stripe endpoints: if facingAlongX -> vertical stripe (vary Z), else horizontal stripe (vary X)
-                Vector3 start, end;
-                float halfLen = lineLength * 0.5f;
-
-                if (!facingAlongX)
-                {
-                    start = new Vector3(center.x, center.y - halfLen, center.z);
-                    end = new Vector3(center.x, center.y + halfLen, center.z);
+                    start = new Vector3(minWorld.x - pad, headWorldPos.y, headWorldPos.z);
+                    end = new Vector3(maxWorld.x + pad, headWorldPos.y, headWorldPos.z);
                 }
                 else
                 {
-                    start = new Vector3(center.x - halfLen, center.y, center.z);
-                    end = new Vector3(center.x + halfLen, center.y, center.z);
+                    start = new Vector3(headWorldPos.x, minWorld.y - pad, headWorldPos.z);
+                    end = new Vector3(headWorldPos.x, maxWorld.y + pad, headWorldPos.z);
                 }
-
-                var lr = CreateLineRenderer("FacingLine_" + step);
-                lr.positionCount = 2;
-                lr.SetPosition(0, start);
-                lr.SetPosition(1, end);
-                activeLines.Add(lr);
             }
+            else
+            {
+                float halfLen = fallbackLineLength * 0.5f;
+                if (facingAlongX)
+                {
+                    start = new Vector3(headWorldPos.x - halfLen, headWorldPos.y, headWorldPos.z);
+                    end = new Vector3(headWorldPos.x + halfLen, headWorldPos.y, headWorldPos.z);
+                }
+                else
+                {
+                    start = new Vector3(headWorldPos.x, headWorldPos.y - halfLen, headWorldPos.z);
+                    end = new Vector3(headWorldPos.x, headWorldPos.y + halfLen, headWorldPos.z);
+                }
+            }
+
+            var lr = CreateLineRenderer("FacingLine");
+            lr.positionCount = 2;
+            lr.SetPosition(0, start);
+            lr.SetPosition(1, end);
+            activeLines.Add(lr);
         }
 
         Vector2Int SnapToCardinal(Vector2Int v)

@@ -27,6 +27,8 @@ namespace CoppraGames
             public string description;
             public Sprite GoButtonSprite;
             public RewardItem rewards;
+            public string gameKey;
+            public string sceneName;
         }
 
         [System.Serializable]
@@ -49,6 +51,9 @@ namespace CoppraGames
 
         public Quest[] quests;
 
+        // Main menu copy: progress comes from real wins and resets daily
+        public bool hubMode;
+
         void Awake()
         {
             instance = this;
@@ -56,6 +61,8 @@ namespace CoppraGames
 
         public int GetQuestValue(int index)
         {
+            if (hubMode) return Mathf.Min(DailyQuests.Progress(quests[index].gameKey), quests[index].maxValue);
+
             string key = "quest_value_" + index;
             return PlayerPrefs.GetInt(key, 0);
         }
@@ -70,12 +77,20 @@ namespace CoppraGames
 
         public bool IsQuestClaimed(int index)
         {
+            if (hubMode) return DailyQuests.IsClaimed(quests[index].gameKey);
+
             string key = "quest_claimed_" + index;
             return (PlayerPrefs.GetInt(key, 0) == 1);
         }
 
         public void ClaimQuest(int index, bool isTrue)
         {
+            if (hubMode)
+            {
+                DailyQuests.SetClaimed(quests[index].gameKey, isTrue);
+                return;
+            }
+
             string key = "quest_claimed_" + index;
             PlayerPrefs.SetInt(key, isTrue?1:0);
         }

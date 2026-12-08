@@ -87,19 +87,22 @@ public class MenuManager : MonoBehaviour
             Level_buttons[i].gameObject.TryGetComponent(out Button mybutton);
             mybutton.interactable = false;                               //was false, changed by Ehsan for unlocking levels.
             buttonText.gameObject.SetActive(false);
-
-            for (int j = 0; j < PlayerPrefs.GetInt("level"); j++)
+            if (i < PlayerPrefs.GetInt("level"))
             {
-                Level_buttons[j].gameObject.TryGetComponent(out Button Yourbutton);
-                Level_buttons[j].interactable = true;
-                Level_buttons[j].gameObject.transform.DOScale(1.1f, 0.5f).SetLoops(-1, LoopType.Yoyo);
+                button.interactable = true;
                 Updatevisibility(button, buttonText);
             }
         }
 
         InitializeSettings();
         Soundonof();
-        Level_buttons[PlayerPrefs.GetInt("level") - 1].image.sprite = Curent_Level_Sprite;
+        // Only the current level pulses; the saved level can be past the last button
+        if (Level_buttons.Length > 0)
+        {
+            int current = Mathf.Clamp(PlayerPrefs.GetInt("level"), 1, Level_buttons.Length) - 1;
+            Level_buttons[current].image.sprite = Curent_Level_Sprite;
+            Level_buttons[current].transform.DOScale(1.1f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetLink(Level_buttons[current].gameObject);
+        }
 
         if (!PlayerPrefs.HasKey("ballslect"))
         {

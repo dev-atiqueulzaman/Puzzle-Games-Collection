@@ -87,8 +87,8 @@ namespace MultiTechStudio.EscapeGame
         [Header("Coins")]
         public int coins
         {
-            get => PlayerPrefs.GetInt("Coins", 0);
-            private set => PlayerPrefs.SetInt("Coins", value);
+            get => global::DataSaver.GetCoins();
+            private set => global::DataSaver.SetCoins(value);
         }
         public void AddCoins(int amount)
         {
@@ -292,7 +292,8 @@ namespace MultiTechStudio.EscapeGame
 
             AdsAdapter.showRewardedVideoWithDelay(() =>
             {
-                AddCoins(levelManager.winCoinAmount * 2);
+                // The base reward was already paid at win time; the ad adds it once more
+                AddCoins(levelManager.winCoinAmount);
                 levelManager.LoadNextLevel();
                 flyMoney.FlyMoney();
                 if (levelCompleteRvButton)
@@ -300,7 +301,7 @@ namespace MultiTechStudio.EscapeGame
                 if (nextLevelButton)
                     nextLevelButton.GetComponent<Button>().interactable = false;
 
-                Invoke(nameof(PlayButtonClicked), 3f);
+                Invoke(nameof(PlayButtonClicked), 1.2f);
             });
 
             FirebaseManager.LogEvent("arrow_nextlevel_" + levelManager.currentLevelIndex + 1);
@@ -318,11 +319,10 @@ namespace MultiTechStudio.EscapeGame
 
             if (levelManager != null)
             {
-                AddCoins(levelManager.winCoinAmount);
                 levelManager.LoadNextLevel();
                 flyMoney.FlyMoney();
             }
-            Invoke(nameof(PlayButtonClicked), 3f);
+            Invoke(nameof(PlayButtonClicked), 1.2f);
 
             FirebaseManager.LogEvent("arrow_nextlevel_" + levelManager.currentLevelIndex + 1);
         }
@@ -347,9 +347,11 @@ namespace MultiTechStudio.EscapeGame
             //    if (particles != null) particles.Play();
             //}
 
-            GridManager.I?.AnimateDotsOnLevelComplete();
             levelManager?.IncreaseLevelNumber();
             levelManager.levelState = LevelState.Completed;
+            // Pay immediately so leaving from the win screen does not lose the reward
+            AddCoins(levelManager.winCoinAmount);
+            DailyQuests.ReportWin("arrow");
 
             if (levelCompleteRvButton)
                 levelCompleteRvButton.GetComponent<Button>().interactable = true;
@@ -528,6 +530,7 @@ namespace MultiTechStudio.EscapeGame
 
         public void LoadLevel(int setLives = -1)
         {
+            CancelInvoke(nameof(LevelFailed));
             UpdateLevelText();
             UpdateCoinsText();
             if (confity != null) confity.SetActive(false);
@@ -681,7 +684,6 @@ namespace MultiTechStudio.EscapeGame
         {
             SoundManager.Instance.PlaySound("button");
             storePanel.SetActive(true);
-            AdsAdapter.hideBanner();
         }
 
         public void CloseStorePanel()

@@ -14,7 +14,7 @@ namespace BrickFlow
         private static bool isActive;
         public static bool IsActive
         {
-            get { return isActive; }
+            get { return PlayerPrefs.HasKey("HAPTIC_STATE") ? PlayerPrefs.GetInt("HAPTIC_STATE") == 1 : isActive; }
             set
             {
                 isActive = value;
@@ -45,7 +45,8 @@ namespace BrickFlow
             save = BrickSaveController.GetSaveObject<BrickHapticSave>("haptic");
 
             // Set saved state
-            isActive = save.IsActive;
+            // The settings button choice wins over the module save
+            isActive = PlayerPrefs.HasKey("HAPTIC_STATE") ? PlayerPrefs.GetInt("HAPTIC_STATE") == 1 : save.IsActive;
 
             if (WRAPPER == null)
             {

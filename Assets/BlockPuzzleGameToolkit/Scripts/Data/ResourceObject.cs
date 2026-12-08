@@ -35,17 +35,6 @@ namespace BlockPuzzleGameToolkit.Scripts.Data
 
         //event for resource update
         public event ResourceUpdate OnResourceUpdate;
-
-        //runs when the object is created
-        private void OnEnable()
-        {
-            Task.Run(async () =>
-            {
-                await Task.Delay(1000);
-                await LoadPrefs();
-            });
-        }
-
         //loads prefs from player prefs and assigns to resource variable
         public Task LoadPrefs()
         {
@@ -61,7 +50,7 @@ namespace BlockPuzzleGameToolkit.Scripts.Data
         //adds amount to resource and saves to player prefs
         public void Add(int amount)
         {
-            Resource += amount;
+            Resource = LoadResource() + amount;
             PlayerPrefs.SetInt(ResourceName, Resource);
             OnResourceChanged();
         }
@@ -78,6 +67,7 @@ namespace BlockPuzzleGameToolkit.Scripts.Data
         //consumes amount from resource and saves to player prefs if there is enough
         public virtual bool Consume(int amount)
         {
+            Resource = LoadResource();
             if (IsEnough(amount))
             {
                 Resource -= amount;
@@ -96,9 +86,10 @@ namespace BlockPuzzleGameToolkit.Scripts.Data
             OnResourceUpdate?.Invoke(Resource);
         }
 
-        //get the resource
+        //get the resource. Read from prefs because other games share the same balance
         public int GetValue()
         {
+            Resource = LoadResource();
             return Resource;
         }
 

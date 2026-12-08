@@ -79,6 +79,8 @@ namespace BBG
             
         }
 
+		public bool HasActivePopup => activePopups != null && activePopups.Count > 0;
+
 		public bool CloseActivePopup()
 		{
 			if (activePopups.Count > 0)

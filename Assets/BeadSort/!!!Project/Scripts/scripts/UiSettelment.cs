@@ -303,7 +303,7 @@ public class UiSettelment : MonoBehaviour
         else if (currentlevel >= 411)
         {
             nextlevelBtn.SetActive(false);
-            SceneManager.LoadScene("Menu");
+            SceneManager.LoadScene("BeadSortMenu");
         }
 
         GrantLevelCompleteCoinReward();
@@ -318,6 +318,7 @@ public class UiSettelment : MonoBehaviour
         _coinsRewardAdClaimed = false;
 
         global::DataSaver.AddCoins(LevelCompleteCoinReward);
+        global::DailyQuests.ReportWin("bead");
         CoinsEarnedText.text = "+" + LevelCompleteCoinReward;
         CoinsBalanceText.text = global::DataSaver.GetCoins().ToString();
 

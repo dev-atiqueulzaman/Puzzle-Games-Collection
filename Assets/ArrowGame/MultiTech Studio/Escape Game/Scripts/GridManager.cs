@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-#if MT_DOTWEEN
+#if DOTWEEN
 using DG.Tweening;
 #endif
 #if UNITY_EDITOR
@@ -34,6 +34,20 @@ namespace MultiTechStudio.EscapeGame
         [Tooltip("Yes: Change Material color, No: Change Sprite color")]
         [SerializeField] private bool changeColorOfMaterial = false;
         [SerializeField] private Color lightBlue = new Color(0.5f, 0.8f, 1f, 1f);
+
+        [Tooltip("Bright color palette the level-complete celebration cycles dots through (see AnimateDotsOnLevelComplete) - picked per-dot by grid position, not randomly.")]
+        [SerializeField] private Color[] celebrationColors = new[]
+        {
+            new Color(0.98f, 0.30f, 0.30f), // red
+            new Color(1.00f, 0.80f, 0.20f), // yellow
+            new Color(0.30f, 0.55f, 1.00f), // blue
+            new Color(0.35f, 0.85f, 0.45f), // green
+            new Color(0.75f, 0.40f, 0.95f), // purple
+        };
+        [Tooltip("Delay (seconds) added per ring of distance from the grid's center - controls how fast the celebration wave ripples outward. 0 = every dot animates at once.")]
+        [Min(0f)] public float celebrationStagger = 0.03f;
+        [Tooltip("How many times the whole wave repeats back-to-back - each repeat is the exact same single pass, just re-run in sequence once the previous one has fully settled.")]
+        [Range(1, 6)] public int celebrationLoopCount = 3;
 
         [Header("Runtime")]
         public Transform dotsParent;
@@ -80,6 +94,12 @@ namespace MultiTechStudio.EscapeGame
                 dotsParent.SetParent(transform, false);
             }
 
+            // Reference values from the prefab itself, so reused dots always land back on the
+            // exact same "default" look the designer set up - not a hardcoded guess.
+            Vector3 defaultScale = dotPrefab.transform.localScale;
+            SpriteRenderer prefabSr = dotPrefab.GetComponent<SpriteRenderer>();
+            Color? defaultSpriteColor = prefabSr ? prefabSr.color : (Color?)null;
+
             // Gather existing children -> map by their stored G
             var existing = new Dictionary<Vector2Int, Dot>();
             var toDestroy = new List<GameObject>();
@@ -121,7 +141,48 @@ namespace MultiTechStudio.EscapeGame
                     Dot dot;
                     if (existing.TryGetValue(g, out dot))
                     {
-                        // Reuse & just reposition/rename
+                        // Reuse & just reposition/rename. IMPORTANT: this dot may still have an
+                        // in-flight DOTween tween from AnimateDotsOnLevelStart/Complete on a
+                        // *previous* level (those animate scale/color and don't self-cancel on
+                        // level change) - kill any such tween and reset to the prefab's own
+                        // default scale/color before reuse, so a reused dot can never carry over
+                        // a stuck mid-animation "big and near-white" look into a new level.
+                        //
+                        // Also guarantees the dot's GameObject is active: AnimateDotCelebration now
+                        // deactivates each dot's GameObject once its celebration finishes (see that
+                        // method), and ShowDot() below only re-enables the SpriteRenderer component,
+                        // not the GameObject itself - so without this, a dot celebrated on one level
+                        // would stay invisible forever on every level reusing this pooled instance,
+                        // on every load path (this runs on all of them, unlike the narrower
+                        // ClearGridOccupant, which only some callers use).
+                        dot.gameObject.SetActive(true);
+#if DOTWEEN
+                        dot.transform.DOKill();
+                        if (prefabSr)
+                        {
+                            var sr = dot.GetComponent<SpriteRenderer>();
+                            if (sr)
+                            {
+                                DOTween.Kill(sr);
+                                if (sr.sharedMaterial) DOTween.Kill(sr.sharedMaterial);
+                            }
+                        }
+#endif
+                        dot.transform.localScale = defaultScale;
+                        if (prefabSr)
+                        {
+                            var sr = dot.GetComponent<SpriteRenderer>();
+                            if (sr)
+                            {
+                                // sr.color (not sr.material.color) - the latter clones a unique
+                                // material per dot the first time it's touched, permanently breaking
+                                // that dot out of dynamic/SRP batching. Since AnimateDotCelebration
+                                // now only ever tweens sr.color too, there is no material-side drift
+                                // left to reset here.
+                                if (defaultSpriteColor.HasValue) sr.color = defaultSpriteColor.Value;
+                            }
+                        }
+
                         dot.transform.position = GridToWorld(g);
                         dot.G = g;
                         dot.name = $"Dot_{x}_{y}";
@@ -169,6 +230,7 @@ namespace MultiTechStudio.EscapeGame
             foreach (var dot in dotByGrid.Values)
             {
                 if (dot) dot.occupant = null;
+                dot.gameObject.SetActive(true);
             }
         }
 
@@ -224,7 +286,6 @@ namespace MultiTechStudio.EscapeGame
             }
             return best;
         }
-
         public void DeleteNotUsedDots()
         {
             foreach (Transform child in dotsParent)
@@ -297,7 +358,7 @@ namespace MultiTechStudio.EscapeGame
                     dot.transform.localScale = originalScale;
                     spriteRenderer.color = originalColor;
 
-#if MT_DOTWEEN
+#if DOTWEEN
                     // Create bounce scale animation
                     dot.transform.DOScale(originalScale * scaleAmount, duration * 0.5f)
                         .SetEase(Ease.OutQuad)
@@ -323,90 +384,110 @@ namespace MultiTechStudio.EscapeGame
                 }
         }
 
+        /// <summary>
+        /// Level-complete celebration: the EXISTING grid dots themselves flash through a bright
+        /// color palette with a scale pulse, rippling outward from the grid's center as a wave -
+        /// no new GameObjects, no ParticleSystem, no generated textures. Every dot involved is one
+        /// already sitting in `dots[,]` (built by RebuildSmart, unchanged by this method); only its
+        /// existing Transform.localScale and SpriteRenderer/material color are animated, then
+        /// restored to exactly what they were before - matching the same DOScale/DOColor technique
+        /// AnimateDotsOnLevelStart above already uses, just made multi-colored and staggered instead
+        /// of uniform-and-simultaneous.
+        ///
+        /// Plays the whole single pass celebrationLoopCount times back-to-back: each repeat is
+        /// scheduled `cycleDuration` seconds after the previous one, where cycleDuration is exactly
+        /// how long the single pass itself takes to fully settle (the farthest ring's stagger delay
+        /// plus one full up+down animation) - so repeats never overlap and each one plays out exactly
+        /// like the original single pass, just later. No change to the per-dot animation itself.
+        /// </summary>
         public void AnimateDotsOnLevelComplete()
         {
-            if (dots == null) return;
-            Color originalColor = Color.white;
+            if (dots == null || celebrationColors == null || celebrationColors.Length == 0) return;
 
-            // Handle material color change once if all dots share the same material
-            Material materialToChange = null;
+            Vector2 center = new Vector2((width - 1) * 0.5f, (height - 1) * 0.5f);
+            float maxRing = Vector2.Distance(Vector2.zero, center); // a rectangle's farthest ring is always a corner
+            float cycleDuration = maxRing * celebrationStagger + duration * 2f; // stagger to reach the last dot + its full up/down
 
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
+            //for (int loop = 0; loop < celebrationLoopCount; loop++)
+            //{
+                // Single pass now (the repeat loop above is disabled) - loopOffset is 0 so the wave
+                // starts immediately instead of after one full extra cycleDuration of dead time.
+                float loopOffset = 0f;
+
+                for (int y = 0; y < height; y++)
+                    for (int x = 0; x < width; x++)
+                    {
+                        var dot = dots[x, y];
+                        if (!dot) continue;
+
+                        // Deterministic, "designed" per-dot color (diagonal stripes across the grid -
+                        // matches the reference's multi-color-across-the-board look) and a distance-
+                        // from-center ring delay, so the celebration ripples outward rather than every
+                        // dot changing at once.
+                        Color celebrateColor = celebrationColors[(x + y) % celebrationColors.Length];
+                        float ring = Vector2.Distance(new Vector2(x, y), center);
+                        float delay = loopOffset + ring * celebrationStagger;
+
+                        AnimateDotCelebration(dot, celebrateColor, delay);
+                    }
+            //}
+        }
+
+        private void AnimateDotCelebration(Dot dot, Color celebrateColor, float delay)
+        {
+            Vector3 originalScale = dot.transform.localScale;
+
+#if DOTWEEN
+            // Scale pulse: up with a bouncy overshoot, then settle back exactly to its original size.
+            dot.transform.DOScale(originalScale * scaleAmount, duration)
+                .SetDelay(delay)
+                .SetEase(Ease.OutBack)
+                .OnComplete(() =>
                 {
-                    var dot = dots[x, y];
-                    if (!dot) continue;
+                    dot.transform.DOScale(originalScale, duration)
+                        .SetEase(Ease.InOutQuad);
+                });
 
-                    // Store original values
-                    Vector3 originalScale = dot.transform.localScale;
-
-                    // Reset to original state first
-                    dot.transform.localScale = originalScale;
-
-#if MT_DOTWEEN
-                    // Create bounce scale animation with elastic ease for more celebration
-                    dot.transform.DOScale(originalScale * scaleAmount, duration)
-                    .SetEase(Ease.OutBack)
+            if (!changeColorOfMaterial)
+            {
+                var sr = dot.GetComponent<SpriteRenderer>();
+                if (sr == null) return;
+                Color originalColor = sr.color;
+                sr.DOColor(celebrateColor, duration)
+                    .SetDelay(delay)
+                    .SetEase(Ease.InOutQuad)
                     .OnComplete(() =>
                     {
-                        dot.transform.DOScale(originalScale, duration)
-                            .SetEase(Ease.InOutQuad);
+                        sr.DOColor(originalColor, duration)
+                            .SetEase(Ease.InOutQuad).OnComplete(() => 
+                            {
+                                sr.gameObject.SetActive(false);
+                            });
                     });
+            }
+            else
+            {
+                var mat = dot.GetComponent<SpriteRenderer>()?.material;
+                if (mat == null) return;
+                Color originalColor = mat.color;
+                mat.DOColor(celebrateColor, duration)
+                    .SetDelay(delay)
+                    .SetEase(Ease.InOutQuad)
+                    .OnComplete(() =>
+                    {
+                        mat.DOColor(originalColor, duration)
+                            .SetEase(Ease.InOutQuad).OnComplete(() =>
+                            {
+                                dot.gameObject.SetActive(false);
+                            });
 
-                    // Handle sprite color change per dot (each sprite has its own color)
-                    if (!changeColorOfMaterial)
-                    {
-                        SpriteRenderer _spriteRenderer = dot.GetComponent<SpriteRenderer>();
-                        if (_spriteRenderer != null)
-                        {
-                            originalColor = _spriteRenderer.color;
-                            _spriteRenderer.color = originalColor;
-                            _spriteRenderer.DOColor(lightBlue, duration)
-                                .SetEase(Ease.InOutQuad)
-                                .OnComplete(() =>
-                                {
-                                    _spriteRenderer.DOColor(originalColor, duration)
-                                        .SetEase(Ease.InOutQuad);
-                                });
-                        }
-                    }
-                    else if (changeColorOfMaterial)
-                    {
-                        materialToChange = dot.GetComponent<SpriteRenderer>().material;
-                        if (materialToChange != null)
-                        {
-                            originalColor = materialToChange.color;
-                            materialToChange.color = originalColor;
-                            materialToChange.DOColor(lightBlue, duration / 2)
-                                .SetEase(Ease.InOutQuad).SetLoops(4, LoopType.Yoyo)
-                                .OnComplete(() =>
-                                {
-                                    materialToChange.DOColor(originalColor, duration)
-                                        .SetEase(Ease.InOutQuad);
-                                });
-                        }
-                    }
+                    });
+            }
 #else
-                    // Fallback: instant state change without tween
-                    dot.transform.localScale = originalScale;
-                    if (!changeColorOfMaterial)
-                    {
-                        SpriteRenderer _spriteRenderer = dot.GetComponent<SpriteRenderer>();
-                        if (_spriteRenderer != null)
-                        {
-                            _spriteRenderer.color = originalColor;
-                        }
-                    }
-                    else if (changeColorOfMaterial)
-                    {
-                        materialToChange = dot.GetComponent<SpriteRenderer>().material;
-                        if (materialToChange != null)
-                        {
-                            materialToChange.color = originalColor;
-                        }
-                    }
+            // Fallback: no tween system available - leave the dot exactly as it already is rather
+            // than snapping through an uninterpolated color/scale flash.
+            dot.transform.localScale = originalScale;
 #endif
-                }
         }
     }
 

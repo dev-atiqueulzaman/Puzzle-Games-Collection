@@ -1,5 +1,6 @@
 using System.Collections;
 using CoppraGames;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -46,6 +47,11 @@ public class GameSelectionController : MonoBehaviour
 
     private BottomTab currentBottomTab = BottomTab.Home;
 
+    // The intro loader is shown once per app launch, not after every game
+    private static bool introShown;
+    private static int shownCoins = -1;
+    private Tween coinTween;
+
     private void Awake()
     {
         WireBottomBarButtons();
@@ -64,6 +70,23 @@ public class GameSelectionController : MonoBehaviour
 
     private void UpdateCoinsText(int coins, int difference)
     {
+        coinTween?.Kill();
+        int from = shownCoins < 0 ? coins : shownCoins;
+        if (from == coins)
+        {
+            SetCoinsText(coins);
+            return;
+        }
+
+        // Count up (or down) from the last value the player saw
+        SetCoinsText(from);
+        coinTween = DOTween.To(() => shownCoins, SetCoinsText, coins, 0.6f).SetDelay(0.2f).SetLink(gameObject);
+    }
+
+    private void SetCoinsText(int coins)
+    {
+        shownCoins = coins;
+
         if (coins_Text != null)
         {
             coins_Text.text = coins.ToString();
@@ -77,7 +100,21 @@ public class GameSelectionController : MonoBehaviour
 
     private void Start()
     {
-        StartLoading();
+        DailyQuests.EnsureToday();
+        ApplySafeArea();
+
+        if (introShown)
+        {
+            loadingScreen.SetActive(false);
+            settingScreen.SetActive(false);
+            SelectBottomTab(BottomTab.Home);
+        }
+        else
+        {
+            introShown = true;
+            StartLoading();
+        }
+
         MultiTechStudio.EscapeGame.SoundManager.Instance.PlayMusic("music1", loop: true, fadeInDuration: 1f);
     }
 
@@ -130,8 +167,69 @@ public class GameSelectionController : MonoBehaviour
     public void OnSelectionBtnClicked(string sceneName)
     {
         MultiTechStudio.EscapeGame.SoundManager.Instance.PlaySound("button");
-        SceneManager.LoadScene(sceneName);
+        AppShell.LoadScene(sceneName);
         FirebaseManager.LogEvent("loadinggame_" + sceneName);
+    }
+
+    // Android back inside the menu. Returns false when there is nothing left to close
+    public bool HandleBack()
+    {
+        if (loadingScreen.activeSelf) return true;
+        if (settingScreen.activeSelf)
+        {
+            OnSettingBack();
+            return true;
+        }
+        if (currentBottomTab != BottomTab.Home)
+        {
+            SelectBottomTab(BottomTab.Home);
+            return true;
+        }
+        return false;
+    }
+
+    // A reward window closed with its own X button: move the bar back to Home
+    private void LateUpdate()
+    {
+        if (currentBottomTab == BottomTab.Home || rewardsSystem == null || settingScreen.activeSelf) return;
+        if (rewardsSystem.DailyRewardsWindow.gameObject.activeSelf
+            || rewardsSystem.QuestWindow.gameObject.activeSelf
+            || rewardsSystem.SpinWheelWindow.gameObject.activeSelf) return;
+
+        SelectBottomTab(BottomTab.Home);
+    }
+
+    // Keeps the header clear of notches and the game list clear of the banner ad
+    private void ApplySafeArea()
+    {
+        var canvas = selectionScreen.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+
+        float scale = canvas.rootCanvas.scaleFactor;
+        if (scale <= 0f) return;
+
+        float top = (Screen.height - Screen.safeArea.yMax) / scale;
+        float bottom = Screen.safeArea.yMin / scale;
+
+        // Zero once ads are removed
+        bottom += BannerSpace.HeightPixels / scale;
+
+        foreach (RectTransform child in selectionScreen.transform)
+        {
+            if (child.name == "CategoryListScrollRect")
+            {
+                child.offsetMin += new Vector2(0f, bottom);
+                child.offsetMax -= new Vector2(0f, top);
+            }
+            else
+            {
+                child.anchoredPosition -= new Vector2(0f, top);
+            }
+        }
+
+        // Home button -> Background -> BottomBar
+        if (homeButton != null)
+            ((RectTransform)homeButton.transform.parent.parent).anchoredPosition += new Vector2(0f, bottom);
     }
 
     public void OnSettingBtn()
@@ -140,6 +238,14 @@ public class GameSelectionController : MonoBehaviour
         loadingScreen.SetActive(false);
         selectionScreen.SetActive(false);
         settingScreen.SetActive(true);
+
+        var panel = settingScreen.transform.Find("BG");
+        if (panel != null)
+        {
+            panel.DOKill();
+            panel.localScale = Vector3.one * 0.85f;
+            panel.DOScale(1f, 0.2f).SetEase(Ease.OutBack).SetLink(panel.gameObject);
+        }
     }
 
     public void OnSettingBack()

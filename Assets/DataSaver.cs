@@ -5,6 +5,8 @@ public static class DataSaver
     private const string CoinsKey = "Coins";
     private const string MusicKey = "CanPlayMusic";
     private const string SoundKey = "CanPlaySounds";
+    // Same key the Brick Flow vibration button already uses
+    private const string VibrationKey = "HAPTIC_STATE";
     private const string MusicVolumeKey = "MusicVolume";
     private const string SoundVolumeKey = "SoundVolume";
 
@@ -70,6 +72,17 @@ public static class DataSaver
 
         SetCoins(currentCoins - amount);
         return true;
+    }
+
+    public static bool IsVibrationOn()
+    {
+        return PlayerPrefs.GetInt(VibrationKey, Enabled) == Enabled;
+    }
+
+    public static void SetVibration(bool isOn)
+    {
+        PlayerPrefs.SetInt(VibrationKey, isOn ? Enabled : Disabled);
+        PlayerPrefs.Save();
     }
 
     public static bool IsMusicOn()

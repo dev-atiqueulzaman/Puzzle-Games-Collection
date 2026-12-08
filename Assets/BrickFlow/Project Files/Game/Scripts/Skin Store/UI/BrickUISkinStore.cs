@@ -125,7 +125,6 @@ namespace BrickFlow.SkinStore
 
             currencyPanelFade.Show(0.3f, immediately: true);
 
-            AdsAdapter.hideBanner();
             //AdsManager.HideBanner();
         }
 

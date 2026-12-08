@@ -24,10 +24,10 @@ public partial class ResourceManager : Singleton<ResourceManager>
 
     public static int Coins
     {
-        get => PrefManager.GetInt(nameof(Coins));
+        get => DataSaver.GetCoins();
         set
         {
-            PrefManager.SetInt(nameof(Coins),value);
+            DataSaver.SetCoins(value);
             CoinsChanged?.Invoke(value);
         }
     }
@@ -111,7 +111,7 @@ public partial class ResourceManager
 
     public static Level GetLevel(GameMode mode,int no)
     {
-        if(no>=Instance._modeAndLevels[mode].Count)
+        if(no<1 || no>Instance._modeAndLevels[mode].Count)
             return new Level();
         return Instance._modeAndLevels[mode][no-1];
     }

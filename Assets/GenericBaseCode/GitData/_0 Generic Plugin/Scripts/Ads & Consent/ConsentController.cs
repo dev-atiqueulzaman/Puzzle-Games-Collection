@@ -48,7 +48,7 @@ public class ConsentController : MonoBehaviour
     private IEnumerator InitializeGoogleMobileAdsConsent()
     {
         Debug.Log("Google Mobile Ads gathering consent.");
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.2f);
         GatherConsent((string error) =>
         {
             if (error != null)

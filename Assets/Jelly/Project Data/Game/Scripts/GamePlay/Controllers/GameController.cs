@@ -75,6 +75,7 @@ namespace Watermelon.JellyMerge
             UIController.ShowPage<UIComplete>();
 
             CurrentLevelIndex++;
+            global::DailyQuests.ReportWin("jelly");
             SaveController.MarkAsSaveIsRequired();
 
             if (CurrentLevelIndex < 2)
@@ -90,12 +91,13 @@ namespace Watermelon.JellyMerge
         // auto-advancing, so a rewarded video has time to actually play.
         public static void ProceedToNextLevel()
         {
-            UIController.HidePage<UIComplete>(delegate
+            // The ad plays over the win screen, then the next level starts
+            AdsAdapter.showInterstitialWithDelayWithCloseEvent(() =>
             {
-                instance.StartGame();
-
-                Debug.Log("Show Interstitial");
-                AdsAdapter.showInterstitialWithDelayWithCloseEvent();
+                UIController.HidePage<UIComplete>(delegate
+                {
+                    instance.StartGame();
+                });
             });
         }
 

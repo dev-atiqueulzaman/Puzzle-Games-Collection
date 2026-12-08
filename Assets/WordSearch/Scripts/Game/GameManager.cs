@@ -317,7 +317,6 @@ namespace BBG.WordSearch
 			else
 			{
                 // Show the popup where the user can select the letter to highlight on the board
-                global::DataSaver.SpendCoins(coinCostLetterHint);
                 PopupManager.Instance.Show("choose_highlight_letter", new object[] { ActiveBoard }, OnChooseHighlightLetterPopupClosed);
 			}
 		}
@@ -580,6 +579,8 @@ namespace BBG.WordSearch
 			int keysAwarded		= (ActiveLevelIndex == ActiveCategoryInfo.levelFiles.Count - 1 || awardKeyEveryLevel) ? 1 : 0;
 
 			global::DataSaver.AddCoins(coinsAwarded);
+			global::DailyQuests.ReportWin("word");
+			global::WinFx.Confetti();
 			Keys	+= keysAwarded;
 
 			// Show the level complete popup
@@ -621,7 +622,15 @@ namespace BBG.WordSearch
 						StartCasual(ActiveCategoryInfo, ActiveDifficultyIndex);
 						break;
 					case GameMode.Progress:
-						StartLevel(ActiveCategoryInfo, ActiveLevelIndex + 1);
+						// After the last level of a category there is nothing to load, so go back
+						if (ActiveLevelIndex + 1 < ActiveCategoryInfo.levelFiles.Count)
+						{
+							StartLevel(ActiveCategoryInfo, ActiveLevelIndex + 1);
+						}
+						else if (ScreenManager.Instance.CurrentScreenId == "game")
+						{
+							ScreenManager.Instance.Back();
+						}
 						break;
 				}
 			}
@@ -693,6 +702,8 @@ namespace BBG.WordSearch
 		/// </summary>
 		private void ShowGameScreen()
 		{
+			global::WinFx.ShowTipOnce("word_tutorial_shown", "Swipe across the letters to mark a word.\nFind every word in the list to win.");
+
 			NumLevelsTillAd++;
 			//Debug.LogError("ShowInterestitialHere");
 			//if (NumLevelsTillAd >= numLevelsBetweenAds)

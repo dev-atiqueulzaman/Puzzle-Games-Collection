@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a22f21079f6d4c89bfc971ba7d3c718, type: 3}
-  m_Name: Level97
+  m_Name: _Level97
   m_EditorClassIdentifier: 
   levelName: Level97
   grid:
@@ -1272,9 +1272,642 @@ MonoBehaviour:
     lineColor: {r: 0, g: 0, b: 0, a: 1}
     hitColor: {r: 1, g: 0, b: 0, a: 1}
     startIndex: 0
+  - path:
+    - {x: 5, y: 1}
+    - {x: 5, y: 0}
+    - {x: 4, y: 0}
+    - {x: 3, y: 0}
+    - {x: 2, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 2, y: 2}
+    - {x: 1, y: 2}
+    - {x: 1, y: 3}
+    - {x: 0, y: 3}
+    - {x: 0, y: 4}
+    - {x: 0, y: 5}
+    - {x: 0, y: 6}
+    - {x: 0, y: 7}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 0, y: 11}
+    - {x: 0, y: 12}
+    - {x: 0, y: 13}
+    - {x: 0, y: 14}
+    - {x: 0, y: 15}
+    - {x: 1, y: 15}
+    - {x: 1, y: 16}
+    - {x: 0, y: 16}
+    - {x: 0, y: 17}
+    - {x: 1, y: 17}
+    - {x: 2, y: 17}
+    - {x: 2, y: 18}
+    - {x: 1, y: 18}
+    - {x: 0, y: 18}
+    - {x: 0, y: 19}
+    - {x: 1, y: 19}
+    - {x: 2, y: 19}
+    - {x: 3, y: 19}
+    - {x: 3, y: 20}
+    - {x: 2, y: 20}
+    - {x: 1, y: 20}
+    - {x: 0, y: 20}
+    - {x: 0, y: 21}
+    - {x: 1, y: 21}
+    - {x: 2, y: 21}
+    - {x: 3, y: 21}
+    - {x: 3, y: 22}
+    - {x: 2, y: 22}
+    - {x: 1, y: 22}
+    - {x: 0, y: 22}
+    - {x: 0, y: 23}
+    - {x: 1, y: 23}
+    - {x: 2, y: 23}
+    - {x: 3, y: 23}
+    - {x: 3, y: 24}
+    - {x: 2, y: 24}
+    - {x: 2, y: 25}
+    - {x: 2, y: 26}
+    - {x: 2, y: 27}
+    - {x: 2, y: 28}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 0, y: 24}
+    - {x: 1, y: 24}
+    - {x: 1, y: 25}
+    - {x: 0, y: 25}
+    - {x: 0, y: 26}
+    - {x: 1, y: 26}
+    - {x: 1, y: 27}
+    - {x: 1, y: 28}
+    - {x: 1, y: 29}
+    - {x: 2, y: 29}
+    - {x: 2, y: 30}
+    - {x: 3, y: 30}
+    - {x: 3, y: 31}
+    - {x: 3, y: 32}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 0, y: 27}
+    - {x: 0, y: 28}
+    - {x: 0, y: 29}
+    - {x: 0, y: 30}
+    - {x: 1, y: 30}
+    - {x: 1, y: 31}
+    - {x: 0, y: 31}
+    - {x: 0, y: 32}
+    - {x: 1, y: 32}
+    - {x: 2, y: 32}
+    - {x: 2, y: 33}
+    - {x: 1, y: 33}
+    - {x: 0, y: 33}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 6, y: 33}
+    - {x: 5, y: 33}
+    - {x: 4, y: 33}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 4, y: 22}
+    - {x: 4, y: 21}
+    - {x: 4, y: 20}
+    - {x: 5, y: 20}
+    - {x: 6, y: 20}
+    - {x: 7, y: 20}
+    - {x: 7, y: 21}
+    - {x: 8, y: 21}
+    - {x: 8, y: 20}
+    - {x: 9, y: 20}
+    - {x: 10, y: 20}
+    - {x: 10, y: 21}
+    - {x: 11, y: 21}
+    - {x: 11, y: 20}
+    - {x: 12, y: 20}
+    - {x: 13, y: 20}
+    - {x: 13, y: 19}
+    - {x: 14, y: 19}
+    - {x: 14, y: 18}
+    - {x: 14, y: 17}
+    - {x: 15, y: 17}
+    - {x: 15, y: 18}
+    - {x: 15, y: 19}
+    - {x: 16, y: 19}
+    - {x: 16, y: 20}
+    - {x: 15, y: 20}
+    - {x: 14, y: 20}
+    - {x: 14, y: 21}
+    - {x: 13, y: 21}
+    - {x: 13, y: 22}
+    - {x: 13, y: 23}
+    - {x: 13, y: 24}
+    - {x: 14, y: 24}
+    - {x: 14, y: 23}
+    - {x: 14, y: 22}
+    - {x: 15, y: 22}
+    - {x: 15, y: 21}
+    - {x: 16, y: 21}
+    - {x: 17, y: 21}
+    - {x: 17, y: 22}
+    - {x: 16, y: 22}
+    - {x: 16, y: 23}
+    - {x: 15, y: 23}
+    - {x: 15, y: 24}
+    - {x: 15, y: 25}
+    - {x: 14, y: 25}
+    - {x: 14, y: 26}
+    - {x: 14, y: 27}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 10, y: 33}
+    - {x: 11, y: 33}
+    - {x: 12, y: 33}
+    - {x: 12, y: 32}
+    - {x: 12, y: 31}
+    - {x: 13, y: 31}
+    - {x: 13, y: 32}
+    - {x: 13, y: 33}
+    - {x: 14, y: 33}
+    - {x: 14, y: 32}
+    - {x: 14, y: 31}
+    - {x: 14, y: 30}
+    - {x: 14, y: 29}
+    - {x: 14, y: 28}
+    - {x: 15, y: 28}
+    - {x: 15, y: 27}
+    - {x: 15, y: 26}
+    - {x: 16, y: 26}
+    - {x: 16, y: 25}
+    - {x: 16, y: 24}
+    - {x: 17, y: 24}
+    - {x: 17, y: 23}
+    - {x: 18, y: 23}
+    - {x: 18, y: 22}
+    - {x: 19, y: 22}
+    - {x: 19, y: 23}
+    - {x: 20, y: 23}
+    - {x: 20, y: 24}
+    - {x: 19, y: 24}
+    - {x: 18, y: 24}
+    - {x: 18, y: 25}
+    - {x: 17, y: 25}
+    - {x: 17, y: 26}
+    - {x: 17, y: 27}
+    - {x: 17, y: 28}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 16, y: 27}
+    - {x: 16, y: 28}
+    - {x: 16, y: 29}
+    - {x: 15, y: 29}
+    - {x: 15, y: 30}
+    - {x: 16, y: 30}
+    - {x: 17, y: 30}
+    - {x: 17, y: 31}
+    - {x: 16, y: 31}
+    - {x: 15, y: 31}
+    - {x: 15, y: 32}
+    - {x: 16, y: 32}
+    - {x: 17, y: 32}
+    - {x: 17, y: 33}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 18, y: 33}
+    - {x: 18, y: 32}
+    - {x: 18, y: 31}
+    - {x: 18, y: 30}
+    - {x: 18, y: 29}
+    - {x: 18, y: 28}
+    - {x: 18, y: 27}
+    - {x: 18, y: 26}
+    - {x: 19, y: 26}
+    - {x: 20, y: 26}
+    - {x: 20, y: 27}
+    - {x: 20, y: 28}
+    - {x: 19, y: 28}
+    - {x: 19, y: 29}
+    - {x: 19, y: 30}
+    - {x: 19, y: 31}
+    - {x: 20, y: 31}
+    - {x: 20, y: 30}
+    - {x: 21, y: 30}
+    - {x: 22, y: 30}
+    - {x: 22, y: 29}
+    - {x: 21, y: 29}
+    - {x: 21, y: 28}
+    - {x: 21, y: 27}
+    - {x: 22, y: 27}
+    - {x: 22, y: 26}
+    - {x: 22, y: 25}
+    - {x: 21, y: 25}
+    - {x: 21, y: 24}
+    - {x: 22, y: 24}
+    - {x: 22, y: 23}
+    - {x: 23, y: 23}
+    - {x: 24, y: 23}
+    - {x: 25, y: 23}
+    - {x: 25, y: 22}
+    - {x: 26, y: 22}
+    - {x: 27, y: 22}
+    - {x: 28, y: 22}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 19, y: 33}
+    - {x: 19, y: 32}
+    - {x: 20, y: 32}
+    - {x: 21, y: 32}
+    - {x: 22, y: 32}
+    - {x: 22, y: 33}
+    - {x: 23, y: 33}
+    - {x: 23, y: 32}
+    - {x: 24, y: 32}
+    - {x: 24, y: 33}
+    - {x: 25, y: 33}
+    - {x: 26, y: 33}
+    - {x: 26, y: 32}
+    - {x: 27, y: 32}
+    - {x: 28, y: 32}
+    - {x: 29, y: 32}
+    - {x: 29, y: 33}
+    - {x: 30, y: 33}
+    - {x: 30, y: 32}
+    - {x: 31, y: 32}
+    - {x: 32, y: 32}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 20, y: 33}
+    - {x: 21, y: 33}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 27, y: 33}
+    - {x: 28, y: 33}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 31, y: 33}
+    - {x: 32, y: 33}
+    - {x: 33, y: 33}
+    - {x: 33, y: 32}
+    - {x: 33, y: 31}
+    - {x: 32, y: 31}
+    - {x: 31, y: 31}
+    - {x: 31, y: 30}
+    - {x: 32, y: 30}
+    - {x: 32, y: 29}
+    - {x: 32, y: 28}
+    - {x: 32, y: 27}
+    - {x: 33, y: 27}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 21, y: 31}
+    - {x: 22, y: 31}
+    - {x: 23, y: 31}
+    - {x: 23, y: 30}
+    - {x: 23, y: 29}
+    - {x: 23, y: 28}
+    - {x: 23, y: 27}
+    - {x: 23, y: 26}
+    - {x: 23, y: 25}
+    - {x: 24, y: 25}
+    - {x: 25, y: 25}
+    - {x: 25, y: 24}
+    - {x: 26, y: 24}
+    - {x: 26, y: 23}
+    - {x: 27, y: 23}
+    - {x: 28, y: 23}
+    - {x: 29, y: 23}
+    - {x: 29, y: 24}
+    - {x: 28, y: 24}
+    - {x: 28, y: 25}
+    - {x: 27, y: 25}
+    - {x: 26, y: 25}
+    - {x: 26, y: 26}
+    - {x: 25, y: 26}
+    - {x: 24, y: 26}
+    - {x: 24, y: 27}
+    - {x: 25, y: 27}
+    - {x: 25, y: 28}
+    - {x: 24, y: 28}
+    - {x: 24, y: 29}
+    - {x: 25, y: 29}
+    - {x: 26, y: 29}
+    - {x: 26, y: 28}
+    - {x: 26, y: 27}
+    - {x: 27, y: 27}
+    - {x: 27, y: 26}
+    - {x: 28, y: 26}
+    - {x: 29, y: 26}
+    - {x: 29, y: 25}
+    - {x: 30, y: 25}
+    - {x: 30, y: 24}
+    - {x: 31, y: 24}
+    - {x: 32, y: 24}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 24, y: 31}
+    - {x: 24, y: 30}
+    - {x: 25, y: 30}
+    - {x: 25, y: 31}
+    - {x: 26, y: 31}
+    - {x: 26, y: 30}
+    - {x: 27, y: 30}
+    - {x: 28, y: 30}
+    - {x: 29, y: 30}
+    - {x: 29, y: 29}
+    - {x: 28, y: 29}
+    - {x: 27, y: 29}
+    - {x: 27, y: 28}
+    - {x: 28, y: 28}
+    - {x: 29, y: 28}
+    - {x: 29, y: 27}
+    - {x: 30, y: 27}
+    - {x: 30, y: 26}
+    - {x: 31, y: 26}
+    - {x: 32, y: 26}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 27, y: 31}
+    - {x: 28, y: 31}
+    - {x: 29, y: 31}
+    - {x: 30, y: 31}
+    - {x: 30, y: 30}
+    - {x: 30, y: 29}
+    - {x: 30, y: 28}
+    - {x: 31, y: 28}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 33, y: 28}
+    - {x: 33, y: 29}
+    - {x: 33, y: 30}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 23, y: 24}
+    - {x: 24, y: 24}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 33, y: 26}
+    - {x: 33, y: 25}
+    - {x: 33, y: 24}
+    - {x: 33, y: 23}
+    - {x: 32, y: 23}
+    - {x: 31, y: 23}
+    - {x: 30, y: 23}
+    - {x: 30, y: 22}
+    - {x: 30, y: 21}
+    - {x: 29, y: 21}
+    - {x: 29, y: 20}
+    - {x: 30, y: 20}
+    - {x: 30, y: 19}
+    - {x: 31, y: 19}
+    - {x: 31, y: 18}
+    - {x: 31, y: 17}
+    - {x: 32, y: 17}
+    - {x: 32, y: 16}
+    - {x: 33, y: 16}
+    - {x: 33, y: 17}
+    - {x: 33, y: 18}
+    - {x: 32, y: 18}
+    - {x: 32, y: 19}
+    - {x: 32, y: 20}
+    - {x: 31, y: 20}
+    - {x: 31, y: 21}
+    - {x: 31, y: 22}
+    - {x: 32, y: 22}
+    - {x: 32, y: 21}
+    - {x: 33, y: 21}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 33, y: 19}
+    - {x: 33, y: 20}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 16, y: 18}
+    - {x: 16, y: 17}
+    - {x: 17, y: 17}
+    - {x: 17, y: 16}
+    - {x: 16, y: 16}
+    - {x: 16, y: 15}
+    - {x: 16, y: 14}
+    - {x: 17, y: 14}
+    - {x: 17, y: 13}
+    - {x: 18, y: 13}
+    - {x: 18, y: 12}
+    - {x: 18, y: 11}
+    - {x: 17, y: 11}
+    - {x: 17, y: 10}
+    - {x: 17, y: 9}
+    - {x: 18, y: 9}
+    - {x: 18, y: 10}
+    - {x: 19, y: 10}
+    - {x: 19, y: 9}
+    - {x: 19, y: 8}
+    - {x: 18, y: 8}
+    - {x: 17, y: 8}
+    - {x: 17, y: 7}
+    - {x: 17, y: 6}
+    - {x: 18, y: 6}
+    - {x: 18, y: 5}
+    - {x: 18, y: 4}
+    - {x: 17, y: 4}
+    - {x: 16, y: 4}
+    - {x: 16, y: 3}
+    - {x: 16, y: 2}
+    - {x: 16, y: 1}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 18, y: 3}
+    - {x: 17, y: 3}
+    - {x: 17, y: 2}
+    - {x: 17, y: 1}
+    - {x: 17, y: 0}
+    - {x: 18, y: 0}
+    - {x: 19, y: 0}
+    - {x: 20, y: 0}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 15, y: 2}
+    - {x: 15, y: 1}
+    - {x: 14, y: 1}
+    - {x: 14, y: 0}
+    - {x: 15, y: 0}
+    - {x: 16, y: 0}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
+  - path:
+    - {x: 24, y: 0}
+    - {x: 25, y: 0}
+    - {x: 26, y: 0}
+    - {x: 27, y: 0}
+    - {x: 27, y: 1}
+    - {x: 28, y: 1}
+    - {x: 28, y: 0}
+    - {x: 29, y: 0}
+    - {x: 30, y: 0}
+    - {x: 30, y: 1}
+    - {x: 30, y: 2}
+    - {x: 30, y: 3}
+    - {x: 31, y: 3}
+    - {x: 31, y: 2}
+    - {x: 31, y: 1}
+    - {x: 31, y: 0}
+    - {x: 32, y: 0}
+    - {x: 33, y: 0}
+    - {x: 33, y: 1}
+    - {x: 33, y: 2}
+    - {x: 32, y: 2}
+    - {x: 32, y: 3}
+    - {x: 32, y: 4}
+    - {x: 32, y: 5}
+    - {x: 32, y: 6}
+    - {x: 33, y: 6}
+    stepTime: 0.18
+    zOffset: -1
+    occupyAllNodes: 1
+    headZ: -1
+    lineColor: {r: 0, g: 0, b: 0, a: 1}
+    hitColor: {r: 1, g: 0, b: 0, a: 1}
+    startIndex: 0
   camSize: 59
-  arrowCount: 76
-  dotsCount: 1156
-  totalPathPoints: 645
-  coinsEarned: 10
+  arrowCount: 100
+  dotsCount: 1086
+  totalPathPoints: 1086
+  coinsEarned: 25
   levelDifficulty: 2

@@ -31,6 +31,9 @@ namespace CoppraGames
             public int count; // item/coin amount, or number of days for RemoveAds
         }
 
+        // Main menu copy: pays shared coins, keeps its own save keys and repeats every 7 days
+        public bool hubMode;
+
         public GameObject ResultPanel;
         public Image ResultIcon;
         public TextMeshProUGUI ResultCount;
@@ -101,8 +104,23 @@ namespace CoppraGames
             return timeSpan.Days + 1;
         }
 
+        // Next day of the 7 day cycle to be claimed. Missing a day does not reset it
+        private int HubNextDay()
+        {
+            int next = PlayerPrefs.GetInt("hub_daily_next", 1);
+            if (next > rewards.Length && !HubClaimedToday()) next = 1;
+            return next;
+        }
+
+        private bool HubClaimedToday()
+        {
+            return PlayerPrefs.GetString("hub_daily_date", "") == DateTime.Now.ToString("yyyyMMdd");
+        }
+
         public bool IsDailyRewardReadyToCollect(int day)
         {
+            if (hubMode) return day == HubNextDay() && !HubClaimedToday();
+
             int loginDay = GetDaysSinceSignUp();
             Debug.Log("Login Day: " + loginDay + "  Current Day:  " + day);
             return (loginDay >= day);
@@ -110,14 +128,22 @@ namespace CoppraGames
 
         public bool IsDailyRewardClaimed(int day)
         {
+            if (hubMode) return day < HubNextDay();
+
             string key = "reward_claimed_" + day;
             return (PlayerPrefs.GetInt(key, 0) == 1);
         }
 
         public void ClaimDailyReward(int day)
         {
-            string key = "reward_claimed_" + day;
-            PlayerPrefs.SetInt(key, 1);
+            if (hubMode)
+            {
+                if (!IsDailyRewardReadyToCollect(day)) return;
+                PlayerPrefs.SetInt("hub_daily_next", day + 1);
+                PlayerPrefs.SetString("hub_daily_date", DateTime.Now.ToString("yyyyMMdd"));
+            }
+            else
+                PlayerPrefs.SetInt("reward_claimed_" + day, 1);
 
             RewardData reward = GetRewardData(day);
             if (reward == null)
@@ -143,6 +169,12 @@ namespace CoppraGames
 
         private void GrantReward(RewardData reward)
         {
+            if (hubMode)
+            {
+                global::DataSaver.AddCoins(reward.count);
+                return;
+            }
+
             switch (reward.rewardType)
             {
                 case RewardType.Coins:
@@ -219,7 +251,7 @@ namespace CoppraGames
             if (DailyRewardItem.selectedItem != null)
             {
                 int day = DailyRewardItem.selectedItem.GetDay();
-                if (!IsDailyRewardClaimed(day))
+                if (!IsDailyRewardClaimed(day) && IsDailyRewardReadyToCollect(day))
                 {
                     ClaimDailyReward(day);
                     ShowResult(DailyRewardItem.selectedItem.GetDay() - 1);

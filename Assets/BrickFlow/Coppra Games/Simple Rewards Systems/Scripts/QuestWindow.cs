@@ -23,6 +23,9 @@ namespace CoppraGames
         public TextMeshProUGUI RewardClaimingCount;
 
 
+        // Time left until the daily quests reset (main menu only)
+        public TextMeshProUGUI ResetTimerText;
+
         /* private variables */
 
         private void Awake()
@@ -33,7 +36,9 @@ namespace CoppraGames
 
         private void Update()
         {
-
+            if (ResetTimerText == null) return;
+            TimeSpan left = DateTime.Today.AddDays(1) - DateTime.Now;
+            ResetTimerText.text = $"{left.Hours:00}:{left.Minutes:00}:{left.Seconds:00}";
         }
 
         public void Init()
@@ -88,7 +93,9 @@ namespace CoppraGames
             QuestManager.Quest quest = questItem.GetQuest();
             if(quest != null)
             {
+                if (QuestManager.instance.IsQuestClaimed(quest.index)) return;
                 QuestManager.instance.ClaimQuest(quest.index, true);
+                if (QuestManager.instance.hubMode) global::DataSaver.AddCoins(quest.rewards.count);
                 StartCoroutine(_ShowRewardClaiming(quest.rewards));
                 this.Refresh();
             }
@@ -98,7 +105,11 @@ namespace CoppraGames
         public void GoQuest(QuestItem questItem)
         {
             QuestManager.Quest quest = questItem.GetQuest();
-            if (quest != null)
+            if (quest != null && QuestManager.instance.hubMode)
+            {
+                AppShell.LoadScene(quest.sceneName);
+            }
+            else if (quest != null)
             {
 
                 switch (quest.goal)
