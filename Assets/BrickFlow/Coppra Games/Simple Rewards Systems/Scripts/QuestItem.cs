@@ -124,7 +124,8 @@ namespace CoppraGames
                 bool isClaimed = QuestManager.instance.IsQuestClaimed(_quest.index);
                 this.ProgressBar.gameObject.SetActive(!isClaimed);
                 this.ClaimedLabel.SetActive(isClaimed);
-                BG.color = isClaimed ? ClaimedColor : Color.white;
+                Color claimed = QuestManager.instance.hubMode ? new Color(0.78f, 0.78f, 0.78f) : ClaimedColor;
+                BG.color = isClaimed ? claimed : Color.white;
 
                 GoButton.SetActive(GoButton.activeSelf && !isClaimed);
                 ClaimButton.SetActive(ClaimButton.activeSelf && !isClaimed);

@@ -21,6 +21,7 @@ public class AppShell : MonoBehaviour
     private CanvasGroup fader;
     private GameObject dialog;
     private bool loading;
+    private float timeScaleBeforeDialog = 1f;
     // True when the current game still has its own popup or screen to close with back
     private bool gameWillHandleBack;
     private readonly List<RaycastResult> hits = new List<RaycastResult>();
@@ -167,6 +168,10 @@ public class AppShell : MonoBehaviour
 
     private void ShowDialog(string message, System.Action onYes)
     {
+        // Pause so timed levels cannot be lost while the player is reading
+        timeScaleBeforeDialog = Time.timeScale;
+        Time.timeScale = 0f;
+
         var canvas = CreateCanvas("BackDialog", 31000);
         dialog = canvas.gameObject;
         CreateImage(canvas.transform, new Color(0f, 0f, 0f, 0.7f));
@@ -190,6 +195,7 @@ public class AppShell : MonoBehaviour
         if (dialog == null) return;
         Destroy(dialog);
         dialog = null;
+        Time.timeScale = timeScaleBeforeDialog;
     }
 
     private Canvas CreateCanvas(string name, int order)

@@ -294,7 +294,6 @@ namespace MultiTechStudio.EscapeGame
             {
                 // The base reward was already paid at win time; the ad adds it once more
                 AddCoins(levelManager.winCoinAmount);
-            DailyQuests.ReportWin("arrow");
                 levelManager.LoadNextLevel();
                 flyMoney.FlyMoney();
                 if (levelCompleteRvButton)
@@ -353,6 +352,7 @@ namespace MultiTechStudio.EscapeGame
             levelManager.levelState = LevelState.Completed;
             // Pay immediately so leaving from the win screen does not lose the reward
             AddCoins(levelManager.winCoinAmount);
+            DailyQuests.ReportWin("arrow");
 
             if (levelCompleteRvButton)
                 levelCompleteRvButton.GetComponent<Button>().interactable = true;

@@ -188,8 +188,6 @@ public class GameSelectionController : MonoBehaviour
         return false;
     }
 
-    private const float BottomBarHeight = 200f;
-
     // A reward window closed with its own X button: move the bar back to Home
     private void LateUpdate()
     {
@@ -220,7 +218,7 @@ public class GameSelectionController : MonoBehaviour
         {
             if (child.name == "CategoryListScrollRect")
             {
-                child.offsetMin += new Vector2(0f, bottom + (homeButton != null ? BottomBarHeight : 0f));
+                child.offsetMin += new Vector2(0f, bottom);
                 child.offsetMax -= new Vector2(0f, top);
             }
             else
