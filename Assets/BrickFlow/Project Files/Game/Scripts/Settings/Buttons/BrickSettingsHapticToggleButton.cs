@@ -41,6 +41,7 @@ namespace BrickFlow
             // ✅ Save state
             PlayerPrefs.SetInt(HAPTIC_KEY, isActive ? 1 : 0);
             PlayerPrefs.Save();
+BrickHaptic.IsActive = isActive;
 
             Redraw();
 

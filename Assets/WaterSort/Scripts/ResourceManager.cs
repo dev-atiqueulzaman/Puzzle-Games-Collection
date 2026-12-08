@@ -111,7 +111,7 @@ public partial class ResourceManager
 
     public static Level GetLevel(GameMode mode,int no)
     {
-        if(no>=Instance._modeAndLevels[mode].Count)
+        if(no<1 || no>Instance._modeAndLevels[mode].Count)
             return new Level();
         return Instance._modeAndLevels[mode][no-1];
     }

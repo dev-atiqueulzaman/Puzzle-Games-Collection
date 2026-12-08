@@ -303,7 +303,7 @@ public class UiSettelment : MonoBehaviour
         else if (currentlevel >= 411)
         {
             nextlevelBtn.SetActive(false);
-            SceneManager.LoadScene("Menu");
+            SceneManager.LoadScene("BeadSortMenu");
         }
 
         GrantLevelCompleteCoinReward();

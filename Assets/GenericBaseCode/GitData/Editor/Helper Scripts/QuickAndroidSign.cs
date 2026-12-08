@@ -5,11 +5,11 @@ using UnityEngine;
 
 public static class QuickAndroidSign
 {
-    // ==== HARD-CODE YOURS HERE ====
+    // Passwords are read from environment variables, never stored in source.
     private const string KeystorePath = "Assets/Keystore/Ibuildsot.keystore"; // or "../UserData/keystore.keystore"
-    private const string KeystorePass = "ibuildost";
+    private static string KeystorePass => System.Environment.GetEnvironmentVariable("ANDROID_KEYSTORE_PASS");
     private const string KeyAlias = "ibuildost";
-    private const string KeyAliasPass = "ibuildost";
+    private static string KeyAliasPass => System.Environment.GetEnvironmentVariable("ANDROID_KEYALIAS_PASS");
     // ===============================
 
     // Shortcut: Ctrl/Cmd + Alt + S
@@ -22,6 +22,19 @@ public static class QuickAndroidSign
                 $"Keystore not found:\n{Path.GetFullPath(KeystorePath)}", "OK");
             return;
         }
+
+        if (string.IsNullOrEmpty(KeystorePass) || string.IsNullOrEmpty(KeyAliasPass))
+
+        {
+
+            EditorUtility.DisplayDialog("Quick Android Sign",
+
+                "Set ANDROID_KEYSTORE_PASS and ANDROID_KEYALIAS_PASS, then restart Unity.", "OK");
+
+            return;
+
+        }
+
 
         // Ensure Android is the active target (optional: comment out if you switch manually)
         if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
