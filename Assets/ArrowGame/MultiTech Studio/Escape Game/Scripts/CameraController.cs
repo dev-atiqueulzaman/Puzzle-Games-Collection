@@ -309,6 +309,42 @@ namespace MultiTechStudio.EscapeGame
             return worldPos;
         }
 
+        [Header("UI framing")]
+        [SerializeField] private RectTransform topUI;
+        [SerializeField] private RectTransform bottomUI;
+
+        /// <summary>
+        /// Centres the board in the space between the lives bar and the booster bar. The zoom stays
+        /// as set by the level, and only backs off when a tall board would not fit in that space.
+        /// </summary>
+        public void FrameBoard(Bounds board)
+        {
+            if (!cam || !topUI || !bottomUI) return;
+
+            Canvas.ForceUpdateCanvases();
+            float top = ScreenY(topUI, 0);     // bottom edge of the lives bar
+            float bottom = ScreenY(bottomUI, 1); // top edge of the booster bar
+            float free = Mathf.Max(1f, top - bottom);
+
+            float needed = (board.size.y + 1f) * Screen.height / (2f * free);
+            if (needed > targetZoom) targetZoom = maxZoom = needed;
+            cam.orthographicSize = targetZoom;
+
+            float offset = ((top + bottom) * 0.5f - Screen.height * 0.5f) * 2f * targetZoom / Screen.height;
+            SetLevelBounds(board, 0f);
+            hintPanTarget = null;
+            transform.position = ClampToPanLimits(new Vector3(board.center.x, board.center.y - offset, transform.position.z));
+        }
+
+        private static float ScreenY(RectTransform rect, int corner)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners); // 0 = bottom left, 1 = top left
+            var canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
+            var uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            return RectTransformUtility.WorldToScreenPoint(uiCam, corners[corner]).y;
+        }
+
         public void SetForNewLevel(float zoom)
         {
             transform.position = initialPosition;

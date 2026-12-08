@@ -137,9 +137,28 @@ namespace MultiTechStudio.EscapeGame
 
             if (level.arrows != null)
                 foreach (var def in level.arrows) TrySpawnLineFromDef(def);
+            FrameBoard();
             winCoinAmount = level.coinsEarned;
             Invoke(nameof(ClearGrid), 0.5f);
         }
+
+        private void FrameBoard()
+        {
+            if (cameraController == null) return;
+            Bounds board = default;
+            bool any = false;
+            foreach (var line in _spawnedLines)
+            {
+                var drawn = line != null ? line.RenderedLine : null;
+                for (int i = 0; drawn != null && i < drawn.positionCount; i++)
+                {
+                    if (!any) { board = new Bounds(drawn.GetPosition(i), Vector3.zero); any = true; }
+                    else board.Encapsulate(drawn.GetPosition(i));
+                }
+            }
+            if (any) cameraController.FrameBoard(board);
+        }
+
         private int ResolveAssetIndex(int levelIndex)
         {
             if (levelIndex < levels.Count) return levelIndex;

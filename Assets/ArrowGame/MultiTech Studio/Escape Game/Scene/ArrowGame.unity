@@ -6156,15 +6156,15 @@ MonoBehaviour:
   background: {fileID: 1468175255}
   minZoom: 3
   maxZoom: 12
-  zoomSpeed: 0.5
+  zoomSpeed: 2
   scrollWheelSensitivity: 2
-  minZoomPercentage: 100
-  maxZoomPercentage: 180
+  minZoomPercentage: 120
+  maxZoomPercentage: 190
   enablePanLimits: 1
   panLimitMin: {x: -10, y: -10}
   panLimitMax: {x: 10, y: 10}
-  useLevelBoundsForPanLimits: 0
-  minPanRangeHalfExtent: 2
+  useLevelBoundsForPanLimits: 1
+  minPanRangeHalfExtent: 10
   extraDragTop: 0
   extraDragBottom: 0
   extraDragLeft: 0
@@ -6172,6 +6172,8 @@ MonoBehaviour:
   introStartZoomFactor: 0.72
   hintZoomInFactor: 0.75
   hintZoomLerpSpeed: 6
+  topUI: {fileID: 657309741}
+  bottomUI: {fileID: 2031410408}
 --- !u!1 &333200708
 GameObject:
   m_ObjectHideFlags: 0
