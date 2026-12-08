@@ -49,8 +49,6 @@ namespace MultiTechStudio.EscapeGame
 
         [Header("Tuning")]
         [Tooltip("Coin cost to buy 1 Magic Wand charge.")]
-        // Superseded by magicWandPrice (Economy Phase 1) - left in place, unread,
-        // for backward compatibility.
         [SerializeField] private int magicWandPrice = 150;
         [Tooltip("How many correct moves one Magic Wand use auto-executes.")]
         [SerializeField, Min(1)] private int movesPerUse = 6;
@@ -341,19 +339,18 @@ namespace MultiTechStudio.EscapeGame
 
         private void BuyMagicWandButtonClicked()
         {
-            //SoundManager.Instance?.PlaySound("button");
+            SoundManager.Instance?.PlaySound("button");
 
-            //if (uiManager.coins >= magicWandPrice)
-            //{
-            //    uiManager.SpendCoins(magicWandPrice, "magic_wand", LevelManager.Instance != null ? LevelManager.Instance.currentLevelIndex + 1 : -1);
-            //    AddMagicWand();
-            //    FeatureManager.LogBoosterAcquired("MagicWand", 1, "coin_purchase");
-            //    CloseBuyMagicWandUI();
-            //}
-            //else
-            //{
-                uiManager.ShowStorePanel();
-            //}
+            if (uiManager.coins >= magicWandPrice)
+            {
+                uiManager.SpendCoins(magicWandPrice);
+                AddMagicWand();
+                CloseBuyMagicWandUI();
+            }
+            else
+            {
+                uiManager.NotEnoughCoins.SetActive(true);
+            }
         }
 
         private void BuyMagicWandByAdsButtonClicked()
