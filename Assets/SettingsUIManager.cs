@@ -61,6 +61,9 @@ namespace MultiTechStudio.EscapeGame
             SetupStoreButtons();
         }
 
+        // Remove Ads and Restore Purchases are hidden for now; set to true to bring them back.
+        private static readonly bool ShowStoreButtons = false;
+
         private void SetupStoreButtons()
         {
             if (removeAdsButton != null) removeAdsButton.onClick.AddListener(HubStore.BuyNoAds);
@@ -78,7 +81,8 @@ namespace MultiTechStudio.EscapeGame
 
         private void RefreshStoreButtons()
         {
-            if (removeAdsButton != null) removeAdsButton.gameObject.SetActive(!HubStore.OwnsNoAds);
+            if (removeAdsButton != null) removeAdsButton.gameObject.SetActive(ShowStoreButtons && !HubStore.OwnsNoAds);
+            if (restoreButton != null) restoreButton.gameObject.SetActive(ShowStoreButtons);
             if (removeAdsLabel != null) removeAdsLabel.text = ("Remove Ads " + HubStore.Price).Trim();
             // Only users in regions that require it get the consent form again
             if (privacyOptionsButton != null)

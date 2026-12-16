@@ -51,7 +51,7 @@ public class AdsAdapter : MonoBehaviour
     public static bool isSubscribed = false;
 
     // Convenience: ads should be hidden whenever either flag is set
-    private static bool AdsDisabled => _remove_ads || isSubscribed;
+    private static bool AdsDisabled => _remove_ads || isSubscribed || NoAdsPass.Active;
 
     // Interstitial pacing: none for the first few chances, then at most one per interval
     private const int FreeInterstitialChances = 3;

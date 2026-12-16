@@ -45,7 +45,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
 
         MobileAds.Initialize(initStatus => {
 
-            if (!AdsAdapter._remove_ads)
+            if (!AdsAdapter._remove_ads && !NoAdsPass.Active)
             {
                 bannerHandler.LoadAd();
             }

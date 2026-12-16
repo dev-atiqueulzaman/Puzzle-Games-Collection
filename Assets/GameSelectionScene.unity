@@ -4693,7 +4693,7 @@ PrefabInstance:
       objectReference: {fileID: 4068658355479213933, guid: a23cef2fb0d852844af063d772458da8, type: 2}
     - target: {fileID: 9047047773460229185, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: hubMode
@@ -4714,7 +4714,7 @@ PrefabInstance:
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: rewards.Array.data[6].icon
       value: 
-      objectReference: {fileID: 21300000, guid: 77f5165d5e71b7e4c939795d0942659f, type: 3}
+      objectReference: {fileID: 21300000, guid: 2a98ad429edb2994fa0492401828b2f6, type: 3}
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: rewards.Array.data[1].count
       value: 150
@@ -4729,7 +4729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: rewards.Array.data[6].count
-      value: 1000
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: rewards.Array.data[1].rewardType
@@ -4745,7 +4745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9047047773504933314, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: rewards.Array.data[6].rewardType
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9047047773504933326, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: m_Pivot.x
@@ -4847,6 +4847,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9047047773870365077, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2a98ad429edb2994fa0492401828b2f6, type: 3}
     - target: {fileID: 9047047774010143105, guid: 897643d85179743e7a8fb75a72d3cb23, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -6541,7 +6545,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 130, y: 24}
-  m_SizeDelta: {x: 125, y: 138}
+  m_SizeDelta: {x: 150, y: 138}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1454294659
 MonoBehaviour:
@@ -6607,7 +6611,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1008a113a9c83ff4589e57bb5cf20072, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc7e943a90bdd4cbff79eb5020d8c6, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8616,7 +8620,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 130, y: 10}
-  m_SizeDelta: {x: 111, y: 106}
+  m_SizeDelta: {x: 150, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1816557797
 MonoBehaviour:
@@ -8682,7 +8686,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ba7baacbe3433f242bb9b5abe7f885e6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 665b1cb2d9c9c454785c607b376d7cca, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

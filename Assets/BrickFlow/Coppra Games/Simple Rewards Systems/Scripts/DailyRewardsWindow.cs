@@ -33,6 +33,7 @@ namespace CoppraGames
 
         // Main menu copy: pays shared coins, keeps its own save keys and repeats every 7 days
         public bool hubMode;
+        private const int HubNoAdsDayCoins = 1000;
 
         public GameObject ResultPanel;
         public Image ResultIcon;
@@ -171,7 +172,14 @@ namespace CoppraGames
         {
             if (hubMode)
             {
-                global::DataSaver.AddCoins(reward.count);
+                // On the main menu the "no ads" day also pays the coins shown on its card
+                if (reward.rewardType == RewardType.RemoveAds)
+                {
+                    global::DataSaver.AddCoins(HubNoAdsDayCoins);
+                    NoAdsPass.Grant();
+                }
+                else
+                    global::DataSaver.AddCoins(reward.count);
                 return;
             }
 
@@ -229,7 +237,8 @@ namespace CoppraGames
                 {
                     ResultIcon.sprite = rewards[resultIndex].icon;
                     ResultIcon.SetNativeSize();
-                    ResultCount.text = "x" + rewards[resultIndex].count.ToString();
+                    ResultCount.text = hubMode && rewards[resultIndex].rewardType == RewardType.RemoveAds
+                        ? "" : "x" + rewards[resultIndex].count.ToString();
                 }
 
                 ResultPanel.GetComponent<Animator>().Play("clip");

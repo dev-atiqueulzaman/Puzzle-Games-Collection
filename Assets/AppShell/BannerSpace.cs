@@ -26,7 +26,7 @@ public class BannerSpace : MonoBehaviour
     {
         get
         {
-            if (global::Prefs.RemoveAds) return 0f;
+            if (global::Prefs.RemoveAds || NoAdsPass.Active) return 0f;
 #if UNITY_EDITOR
             return Screen.height * 0.065f; // the editor reports the monitor's dpi, not a phone's
 #else
