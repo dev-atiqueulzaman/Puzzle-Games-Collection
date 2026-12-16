@@ -45,6 +45,13 @@ public class GameSelectionController : MonoBehaviour
     [Tooltip("The 'Scripts Holder' object that has the CoppraGames Main component.")]
     [SerializeField] private Main rewardsSystem;
 
+    [Header("First Session Tutorial")]
+    [SerializeField] private Sprite tutorialHand;
+
+    private const string ArrowScene = "ArrowGame";
+    private static bool arrowTutorialDone;
+    private GameObject hand;
+
     private BottomTab currentBottomTab = BottomTab.Home;
 
     // The intro loader is shown once per app launch, not after every game
@@ -102,6 +109,7 @@ public class GameSelectionController : MonoBehaviour
     {
         DailyQuests.EnsureToday();
         ApplySafeArea();
+        if (FirstSession.IsNewPlayer) SetupFirstSession();
 
         if (introShown)
         {
@@ -164,8 +172,41 @@ public class GameSelectionController : MonoBehaviour
         SelectBottomTab(BottomTab.Home);
     }
 
+    // A new player is pointed at the Arrow card, which stays on screen until they leave the hub
+    private void SetupFirstSession()
+    {
+        var swap = selectionScreen.GetComponentInChildren<SwappingAnimation>(true);
+        if (swap == null) return;
+        swap.autoSwap = false;
+
+        var play = swap.transform.Find("Arrow/Play") as RectTransform;
+        if (arrowTutorialDone || tutorialHand == null || play == null) return;
+
+        hand = new GameObject("TutorialHand", typeof(RectTransform), typeof(Image));
+        hand.layer = play.gameObject.layer;
+        var rect = (RectTransform)hand.transform;
+        rect.SetParent(play, false);
+        rect.sizeDelta = new Vector2(220f, 220f);
+        rect.anchoredPosition = new Vector2(150f, -90f);
+
+        var image = hand.GetComponent<Image>();
+        image.sprite = tutorialHand;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+
+        // Tap-tap motion toward the button
+        rect.DOAnchorPos(rect.anchoredPosition + new Vector2(-40f, 40f), 0.55f)
+            .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetLink(hand);
+    }
+
     public void OnSelectionBtnClicked(string sceneName)
     {
+        if (sceneName == ArrowScene)
+        {
+            arrowTutorialDone = true;
+            if (hand != null) Destroy(hand);
+        }
+
         MultiTechStudio.EscapeGame.SoundManager.Instance.PlaySound("button");
         AppShell.LoadScene(sceneName);
         FirebaseManager.LogEvent("loadinggame_" + sceneName);

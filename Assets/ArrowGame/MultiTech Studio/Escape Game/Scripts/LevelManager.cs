@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+#if MT_DOTWEEN
+using DG.Tweening;
+#endif
 
 
 namespace MultiTechStudio.EscapeGame
@@ -34,6 +37,17 @@ namespace MultiTechStudio.EscapeGame
         [Header("Theme (Optional)")]
         [Tooltip("If assigned, will use arrow prefab from CurrentTheme at runtime. Leave empty to use arrowLinePrefab directly.")]
         [SerializeField] private CurrentTheme currentThemeAsset;
+
+        [Header("Level Formation Intro")]
+        [SerializeField] private float formationPadding = 10f;
+        [SerializeField] private float formationDuration = 1f;
+#if MT_DOTWEEN
+        [SerializeField] private Ease formationEase = Ease.OutQuad;
+#endif
+        [Tooltip("Delay added between each successive arrow's formation start, for a cascading effect.")]
+        [SerializeField] private float arrowFormationStagger = 0.007f;
+        private Bounds _cachedLevelBounds;
+        private bool _hasCachedLevelBounds;
 
         [Header("Level Assets")]
         public List<LevelAsset> levels = new List<LevelAsset>();
@@ -132,31 +146,18 @@ namespace MultiTechStudio.EscapeGame
                 cameraController.SetForNewLevel(level.camSize);
             BuildDotIndex();
 
+            // Unlock boosters for this level before its tutorial is chosen
+            FTUEManager.Instance?.CheckLevelUnlocks(currentLevelIndex);
+            featureManager?.RefreshLockUI();
+            if (featureManager != null) featureManager.GetComponent<MagicWandBooster>()?.RefreshLockUI();
+
             if (tutorialManager != null)
                 tutorialManager.ShowTutorial(currentLevelIndex);
 
             if (level.arrows != null)
                 foreach (var def in level.arrows) TrySpawnLineFromDef(def);
-            FrameBoard();
             winCoinAmount = level.coinsEarned;
             Invoke(nameof(ClearGrid), 0.5f);
-        }
-
-        private void FrameBoard()
-        {
-            if (cameraController == null) return;
-            Bounds board = default;
-            bool any = false;
-            foreach (var line in _spawnedLines)
-            {
-                var drawn = line != null ? line.RenderedLine : null;
-                for (int i = 0; drawn != null && i < drawn.positionCount; i++)
-                {
-                    if (!any) { board = new Bounds(drawn.GetPosition(i), Vector3.zero); any = true; }
-                    else board.Encapsulate(drawn.GetPosition(i));
-                }
-            }
-            if (any) cameraController.FrameBoard(board);
         }
 
         private int ResolveAssetIndex(int levelIndex)
@@ -179,6 +180,181 @@ namespace MultiTechStudio.EscapeGame
         {
             GridManager.I.DeleteNotUsedDots();
         }
+        /// <summary>
+        /// Purely presentational polish, run once after the level above has already been generated
+        /// exactly as before: computes the spawned arrows' bounding box, animates the camera to
+        /// fit+center on it, and materializes each already-spawned ArrowLine into place. Nothing is
+        /// respawned or rebuilt - this only reads the existing _spawnedLines/ArrowLine.nodes data
+        /// and animates color/head-scale, never the ArrowLine's own transform (see
+        /// AnimateArrowFormation for why). Input is suspended for the duration via
+        /// ArrowInputManager's existing authoritative gate, so ArrowLine's tap/movement code needs
+        /// no changes at all.
+        /// </summary>
+        public void PlayLevelFormationIntro()
+        {
+            if (_spawnedLines.Count == 0) return;
+
+            Vector3? firstPoint = null;
+            foreach (var line in _spawnedLines)
+            {
+                if (!line || line.nodes == null) continue;
+                foreach (var dot in line.nodes)
+                {
+                    if (!dot) continue;
+                    firstPoint = dot.transform.position;
+                    break;
+                }
+                if (firstPoint != null) break;
+            }
+            if (firstPoint == null) return; // nothing with valid nodes to fit/animate
+
+            var levelBounds = new Bounds(firstPoint.Value, Vector3.zero);
+            foreach (var line in _spawnedLines)
+            {
+                if (!line || line.nodes == null) continue;
+                foreach (var dot in line.nodes)
+                    if (dot) levelBounds.Encapsulate(dot.transform.position);
+            }
+
+            _cachedLevelBounds = levelBounds;
+            _hasCachedLevelBounds = true;
+
+            if (ArrowInputManager.Instance != null)
+                ArrowInputManager.Instance.InputSuspended = true;
+
+            int piecesRemaining = _spawnedLines.Count + 1; // +1 for the camera tween itself
+            void OnPieceComplete()
+            {
+                piecesRemaining--;
+                if (piecesRemaining <= 0 && ArrowInputManager.Instance != null)
+                    ArrowInputManager.Instance.InputSuspended = false;
+            }
+
+            if (cameraController != null)
+                cameraController.PlayFormationIntro(levelBounds, formationPadding, formationDuration, OnPieceComplete);
+            else
+                OnPieceComplete();
+
+            float delay = 0f;
+            foreach (var line in _spawnedLines)
+            {
+                if (!line) { OnPieceComplete(); continue; }
+                AnimateArrowFormation(line, delay, OnPieceComplete);
+                delay += arrowFormationStagger;
+            }
+        }
+
+        /// <summary>
+        /// Draws an already-spawned ArrowLine's path progressively from tail (nodes[0]) to head
+        /// (nodes[^1]) - the exact same ordering/positions StepOnce and SyncVisualImmediate already
+        /// use, read directly off line.nodes rather than any newly-computed path. Reuses the same
+        /// dynamic-vertex-insertion technique proven for the wrong-move return retrace (see
+        /// ArrowLine.BuildRetracePoints): the LineRenderer's positionCount grows every frame to
+        /// include every real corner the reveal has passed, so the line can never cut across a turn
+        /// or skip a cell - it only ever gets a straight segment longer, one grid hop at a time.
+        ///
+        /// Deliberately does NOT touch the ArrowLine's own transform (position/scale) - see
+        /// SnapHeadToPathEnd's doc comment on ArrowLine for why. The head visual stays hidden for the
+        /// whole reveal and is placed via ArrowLine's own existing head-orientation logic
+        /// (SnapHeadToPathEnd) only once the path has fully formed, so it can never end up
+        /// mismatched/rotated wrong relative to the line's actual final segment.
+        /// </summary>
+        private void AnimateArrowFormation(ArrowLine line, float delay, System.Action onComplete)
+        {
+            var lr = line.RenderedLine;
+            var path = line.nodes;
+            if (lr == null || path == null || path.Count == 0) { onComplete?.Invoke(); return; }
+
+            int n = path.Count;
+            lr.positionCount = 1;
+            Vector3 tailPos = path[0].transform.position; tailPos.z = line.zOffset;
+            lr.SetPosition(0, tailPos);
+            if (line.headVisual != null) line.headVisual.gameObject.SetActive(false);
+
+            void Reveal(float t)
+            {
+                if (!lr) return; // line was destroyed mid-animation (e.g. level reloaded early) - nothing to draw into
+                float lenS = Mathf.Lerp(0f, n - 1, Mathf.Clamp01(t));
+                var points = BuildFormationRevealPoints(path, lenS, line.zOffset);
+                lr.positionCount = points.Count;
+                lr.SetPositions(points.ToArray());
+            }
+
+            void Finish()
+            {
+                if (!lr) { onComplete?.Invoke(); return; } // same as above - still resolve the piece so the intro doesn't hang waiting on it
+                lr.positionCount = n;
+                for (int i = 0; i < n; i++)
+                {
+                    Vector3 p = path[i].transform.position; p.z = line.zOffset;
+                    lr.SetPosition(i, p);
+                }
+                if (line.headVisual != null)
+                {
+                    line.headVisual.gameObject.SetActive(true);
+                    line.SnapHeadToPathEnd();
+                }
+                onComplete?.Invoke();
+            }
+
+#if MT_DOTWEEN
+            float t = 0f;
+            DOTween.To(() => t, v => { t = v; Reveal(t); }, 1f, formationDuration)
+                .SetDelay(delay)
+                .SetEase(formationEase)
+                .OnComplete(Finish);
+#else
+            StartCoroutine(ArrowFormationFallback(delay, Reveal, Finish));
+#endif
+        }
+
+        /// <summary>
+        /// Tail-to-head reveal points for a formation-in-progress line: every real path node from
+        /// the tail up through however far the reveal has reached (guaranteeing every corner passed
+        /// is an actual vertex, never cut across - the same principle BuildRetracePoints on ArrowLine
+        /// uses for the wrong-move return), plus one fractional point sliding toward the next node.
+        /// lenS is the reveal length in node-index units (0 = just the tail, path.Count-1 = fully
+        /// formed).
+        /// </summary>
+        private static List<Vector3> BuildFormationRevealPoints(List<Dot> path, float lenS, float zOffset)
+        {
+            lenS = Mathf.Clamp(lenS, 0f, path.Count - 1);
+            int fullIndex = Mathf.FloorToInt(lenS);
+
+            var points = new List<Vector3>(fullIndex + 2);
+            for (int i = 0; i <= fullIndex; i++)
+            {
+                Vector3 p = path[i].transform.position; p.z = zOffset;
+                points.Add(p);
+            }
+
+            float frac = lenS - fullIndex;
+            if (frac > 0.0001f && fullIndex + 1 < path.Count)
+            {
+                Vector3 p0 = path[fullIndex].transform.position; p0.z = zOffset;
+                Vector3 p1 = path[fullIndex + 1].transform.position; p1.z = zOffset;
+                points.Add(Vector3.Lerp(p0, p1, frac));
+            }
+
+            return points;
+        }
+
+#if !MT_DOTWEEN
+        private System.Collections.IEnumerator ArrowFormationFallback(float delay, System.Action<float> reveal, System.Action finish)
+        {
+            if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
+            float elapsed = 0f;
+            while (elapsed < formationDuration)
+            {
+                elapsed += Time.deltaTime;
+                float p = Mathf.Clamp01(elapsed / Mathf.Max(0.0001f, formationDuration));
+                reveal(Mathf.SmoothStep(0f, 1f, p));
+                yield return null;
+            }
+            finish();
+        }
+#endif
+
         private ArrowLine TrySpawnLineFromDef(ArrowLineDef def)
         {
             if (def == null) return null;
@@ -317,6 +493,11 @@ namespace MultiTechStudio.EscapeGame
             LoadLevel(currentLevelIndex);
         }
 
+        public void AdvanceEraserTutorialStep()
+        {
+            if (tutorialManager != null) tutorialManager.AdvanceEraserTutorialStep();
+        }
+
         public void HideTutorial()
         {
             if (tutorialManager != null)
@@ -370,13 +551,38 @@ namespace MultiTechStudio.EscapeGame
                 _spawnedLines.Remove(line);
                 if (_spawnedLines.Count == 0)
                 {
-                    // Grid dots ripple and confetti first, then the win panel
-                    GridManager.I?.AnimateDotsOnLevelComplete();
-                    uiManager.PlayConfity();
-                    Invoke(nameof(CallComplete), 1.2f);
+                    PlayCompletionFitThenCelebrate();
                 }
 
             }
+        }
+
+        // If the player zoomed or panned, ease back to the level fit before celebrating
+        private void PlayCompletionFitThenCelebrate()
+        {
+            void StartCelebration()
+            {
+                // Grid dots ripple and confetti first, then the win panel
+                GridManager.I?.AnimateDotsOnLevelComplete();
+                uiManager.PlayConfity();
+                Invoke(nameof(CallComplete), 1.2f);
+            }
+
+            if (cameraController == null || !_hasCachedLevelBounds || !cameraController.HasUserModifiedView)
+            {
+                StartCelebration();
+                return;
+            }
+
+            if (ArrowInputManager.Instance != null)
+                ArrowInputManager.Instance.InputSuspended = true;
+
+            cameraController.PlayFormationIntro(_cachedLevelBounds, formationPadding, formationDuration, () =>
+            {
+                if (ArrowInputManager.Instance != null)
+                    ArrowInputManager.Instance.InputSuspended = false;
+                StartCelebration();
+            });
         }
 
         void CallComplete()

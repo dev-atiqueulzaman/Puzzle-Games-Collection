@@ -194,24 +194,31 @@ MonoBehaviour:
   arrowFacingLines: {fileID: 4873230398547394739}
   nodes: []
   OriginalNodes: []
-  releasedNodeMaterial: {fileID: 0}
+  releasedNodeMaterial: {fileID: 2100000, guid: 64276ff6e29073941aa964d6813282bc, type: 2}
   releasedNodeMaterialDuration: 0.3
   releasedNodeMaterialStepDelay: 0.035
   autoReleasedNodeColor: {r: 1, g: 1, b: 1, a: 1}
-  stepTime: 0.01
+  stepTime: 0.1
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hintColor: {r: 0, g: 0.6686816, b: 1, a: 1}
+  wrongMoveReturnDuration: 0.35
+  multiColorMinLength: 100
+  hintBlinkDuration: 2.5
   occupyAllNodes: 1
   zOffset: -1
+  lr: {fileID: 5082995436284160792}
   headVisual: {fileID: 617173993561840273}
   headRenderer: {fileID: 5108962811835629525}
   headZ: -1
   manualClick: 1
   gameCamera: {fileID: 0}
-  touchDragThreshold: 18
-  cameraController: {fileID: 0}
+  tapPadding: 0.8
+  headForwardExtension: 0.3
+  eraseTravelDuration: 0.45
+  eraseStartBounceScale: 1.2
   debugLogs: 0
   autoRunToEnd: 1
+  hasWrongMoveState: 0
   exitMargin: 1.5
   onLineExitedAction:
     m_PersistentCalls:
@@ -280,11 +287,11 @@ MonoBehaviour:
   spriteRenderers:
   - {fileID: 5108962811835629525}
   colors:
-  - {r: 1, g: 0.5803922, b: 0.3254902, a: 1}
-  - {r: 0.3803922, g: 0.8862746, b: 0.31764707, a: 1}
-  - {r: 0.8862746, g: 0.92549026, b: 0.40784317, a: 1}
-  - {r: 1, g: 0.36862746, b: 0.6431373, a: 1}
-  - {r: 0.8000001, g: 0.32156864, b: 0.7725491, a: 1}
+  - {r: 1, g: 0.69411767, b: 0.2901961, a: 1}
+  - {r: 0.29803923, g: 0.8509804, b: 0.39215687, a: 1}
+  - {r: 1, g: 0.84705883, b: 0.3019608, a: 1}
+  - {r: 1, g: 0.41960785, b: 0.6666667, a: 1}
+  - {r: 0.5568628, g: 0.35686275, b: 1, a: 1}
 --- !u!114 &4873230398547394739
 MonoBehaviour:
   m_ObjectHideFlags: 0

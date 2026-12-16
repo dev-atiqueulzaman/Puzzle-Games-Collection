@@ -87,12 +87,11 @@ namespace MultiTechStudio.EscapeGame
             //if (magicWandPriceText != null) magicWandPriceText.text = magicWandPrice.ToString();
 
             magicWandButton?.onClick.AddListener(MagicWandButtonClicked);
+            RefreshLockUI();
 
             buyMagicWandButton?.onClick.AddListener(BuyMagicWandButtonClicked);
             buyMagicWandByAdsButton?.onClick.AddListener(BuyMagicWandByAdsButtonClicked);
             closeBuyMagicWandButton?.onClick.AddListener(CloseBuyMagicWandUI);
-
-            RefreshLockUI();
         }
 
         /// <summary>
@@ -103,7 +102,7 @@ namespace MultiTechStudio.EscapeGame
         /// </summary>
         public void RefreshLockUI()
         {
-            bool unlocked = true;
+            bool unlocked = FTUEManager.Instance == null || FTUEManager.Instance.IsMagicWandUnlocked();
 
             if (magicWandButton != null) magicWandButton.interactable = unlocked;
             if (magicWandLockedIndicator != null) magicWandLockedIndicator.SetActive(!unlocked);
@@ -141,6 +140,7 @@ namespace MultiTechStudio.EscapeGame
                 LevelManager.Instance?.NotifyBoosterUsed();
                 FirebaseManager.LogEvent("arrow_wand_used");
 
+                FTUEManager.Instance?.CompleteMagicWandTutorial();
                 LevelManager.Instance?.HideTutorial();
 
                 StartCoroutine(CastThenRunSequence());

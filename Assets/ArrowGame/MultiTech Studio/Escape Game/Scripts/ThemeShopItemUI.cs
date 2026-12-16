@@ -27,7 +27,9 @@ namespace MultiTechStudio.EscapeGame
         // [SerializeField] private GameObject coinIcon;
 
         [Tooltip("Sprites")]
-        public Sprite coinsSprite, selectSprite;
+        [UnityEngine.Serialization.FormerlySerializedAs("coinsSprite")]
+        public Sprite watchAdSprite;
+        public Sprite selectSprite;
 
         private ThemeData currentTheme;
         private ThemeShopManager shopManager;
@@ -84,7 +86,7 @@ namespace MultiTechStudio.EscapeGame
                     //if (buttonText != null)
                     //    buttonText.text = $"{currentTheme.price}";
                     //coinIcon.SetActive(true);
-                    purchaseButton.GetComponent<Image>().sprite = coinsSprite;
+                    purchaseButton.GetComponent<Image>().sprite = watchAdSprite;
                     purchaseButton.onClick.AddListener(OnBuyButtonClicked);
                 }
             }
@@ -119,18 +121,13 @@ namespace MultiTechStudio.EscapeGame
 
             if (shopManager == null || currentTheme == null) return;
 
-            bool success = shopManager.PurchaseTheme(currentTheme);
-
-            if (success)
+            shopManager.UnlockThemeByAd(currentTheme, () =>
             {
-                // If purchase successful, update UI to show "Use" button
-                UpdatePurchaseStatus(true);
-
-                // Automatically use the theme after purchase
+                // Use the theme as soon as the ad unlocks it
                 OnUseButtonClicked();
 
-                FirebaseManager.LogEvent("arrow_buyskin_" + currentTheme.themeName);
-            }
+                FirebaseManager.LogEvent("arrow_unlockskin_ad_" + currentTheme.themeName);
+            });
         }
 
         /// <summary>

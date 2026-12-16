@@ -386,6 +386,7 @@ namespace MultiTechStudio.EscapeGame
             // other two boosters - this was the one booster type with no consumption event at all.
             FirebaseManager.LogEvent("arrow_eraser_used");
 
+            FTUEManager.Instance?.CompleteEraserTutorial();
             LevelManager.Instance.HideTutorial();
 
             // Release all claimed dots BEFORE destroying so other arrows aren't blocked

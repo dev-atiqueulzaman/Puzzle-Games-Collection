@@ -431,7 +431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cfb9607cbb7c68d4f9bce683282f68a6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e536e7e152571074b879aac6cd3bd073, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -718,7 +718,7 @@ MonoBehaviour:
   themeNameText: {fileID: 4764251397301759451}
   purchaseButton: {fileID: 6141004947659543078}
   activeIndicator: {fileID: 874878285529999925}
-  coinsSprite: {fileID: 21300000, guid: cfb9607cbb7c68d4f9bce683282f68a6, type: 3}
+  watchAdSprite: {fileID: 21300000, guid: e536e7e152571074b879aac6cd3bd073, type: 3}
   selectSprite: {fileID: 21300000, guid: 8d8b4110d1033be4985a07beb0c6dd39, type: 3}
 --- !u!1 &8670118334821116756
 GameObject:

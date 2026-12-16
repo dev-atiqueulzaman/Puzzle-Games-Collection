@@ -32,6 +32,7 @@ namespace BBG.WordSearch
 		[SerializeField] private Text			coinsUnlockAmountText	= null;
 		[SerializeField] private Text			keysUnlockAmountText	= null;
 		[SerializeField] private Text			iapUnlockPriceText		= null;
+		[SerializeField] private Sprite		videoIcon				= null;
 
 		#endregion
 
@@ -44,6 +45,10 @@ namespace BBG.WordSearch
 		#if BBG_MT_IAP
 		private string	lockedProductId;
 		#endif
+
+		private Text	playText;
+		private Image	playIcon;
+		private float	playTextX;
 
 		#endregion
 
@@ -93,26 +98,66 @@ namespace BBG.WordSearch
 
 		//	progressBarContainer.SetActive(!isCategoryLocked);
 			lockedContainer.SetActive(isCategoryLocked);
-			coinsUnlockContainer.SetActive(isCategoryLocked && categoryInfo.lockType == CategoryInfo.LockType.Coins);
-			keysUnlockContainer.SetActive(isCategoryLocked && categoryInfo.lockType == CategoryInfo.LockType.Keys);
-			iapUnlockContainer.SetActive(isCategoryLocked && categoryInfo.lockType == CategoryInfo.LockType.IAP);
+			// Locked categories are unlocked with a rewarded ad, so the Play button says that
+			bool isIap = categoryInfo.lockType == CategoryInfo.LockType.IAP;
+			coinsUnlockContainer.SetActive(false);
+			keysUnlockContainer.SetActive(false);
+			iapUnlockContainer.SetActive(isCategoryLocked && isIap);
+
+			if (playText == null)
+			{
+				foreach (Text text in GetComponentsInChildren<Text>(true))
+				{
+					if (text.text == "Play") playText = text;
+				}
+
+				if (playText != null) playTextX = playText.rectTransform.anchoredPosition.x;
+			}
+
+			if (playText != null)
+			{
+				playText.horizontalOverflow = HorizontalWrapMode.Overflow;
+				playText.verticalOverflow = VerticalWrapMode.Overflow;
+				// Draw above the lock bar, which otherwise hides the label
+				playText.transform.SetAsLastSibling();
+				playText.text = isCategoryLocked && !isIap ? "Watch Ad" : "Play";
+				ShowVideoIcon(isCategoryLocked && !isIap);
+			}
 
 			#if BBG_MT_IAP
 			IAPManager.Instance.OnIAPInitialized -= OnIAPInitialized;
 			#endif
 
-			switch (categoryInfo.lockType)
+			if (isIap)
 			{
-				case CategoryInfo.LockType.Coins:
-					coinsUnlockAmountText.text = "x " + categoryInfo.unlockAmount;
-					break;
-				case CategoryInfo.LockType.Keys:
-					keysUnlockAmountText.text = "x " + categoryInfo.unlockAmount;
-					break;
-				case CategoryInfo.LockType.IAP:
-					SetIAPPrice(categoryInfo.iapProductId);
-					break;
+				SetIAPPrice(categoryInfo.iapProductId);
 			}
+		}
+
+		// Video icon in front of "Watch Ad", with the pair kept centred on the button
+		private void ShowVideoIcon(bool show)
+		{
+			const float iconSize = 58f, spacing = 14f;
+
+			if (playIcon == null)
+			{
+				if (!show || videoIcon == null) return;
+
+				playIcon = new GameObject("VideoIcon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+				playIcon.gameObject.layer = gameObject.layer;
+				playIcon.transform.SetParent(playText.transform, false);
+				playIcon.sprite = videoIcon;
+				playIcon.preserveAspect = true;
+				playIcon.raycastTarget = false;
+				playIcon.rectTransform.sizeDelta = new Vector2(iconSize, iconSize);
+			}
+
+			playIcon.gameObject.SetActive(show);
+			playIcon.rectTransform.anchoredPosition = new Vector2(-(playText.preferredWidth + iconSize) * 0.5f - spacing, 0f);
+
+			Vector2 position = playText.rectTransform.anchoredPosition;
+			position.x = playTextX + (show ? (iconSize + spacing) * 0.5f : 0f);
+			playText.rectTransform.anchoredPosition = position;
 		}
 
 		private void SetIAPPrice(string productId)

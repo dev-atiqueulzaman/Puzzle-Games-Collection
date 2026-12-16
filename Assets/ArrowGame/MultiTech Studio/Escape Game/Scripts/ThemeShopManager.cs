@@ -139,55 +139,23 @@ namespace MultiTechStudio.EscapeGame
         }
 
         /// <summary>
-        /// Attempts to purchase a theme with coins.
+        /// Plays a rewarded ad, then unlocks the theme and calls onUnlocked.
         /// </summary>
-        public bool PurchaseTheme(ThemeData theme)
+        public void UnlockThemeByAd(ThemeData theme, System.Action onUnlocked)
         {
-            if (theme == null)
+            if (theme == null) return;
+
+            AdsAdapter.showRewardedVideoWithDelay(() =>
             {
-                Debug.LogWarning("[ThemeShopManager] Cannot purchase null theme.");
-                return false;
-            }
+                MarkThemeAsPurchased(theme);
 
-            if (IsThemePurchased(theme))
-            {
-                Debug.Log($"[ThemeShopManager] Theme '{theme.themeName}' is already purchased.");
-                return true;
-            }
-
-            if (uiManager == null)
-            {
-                Debug.LogError("[ThemeShopManager] UiManager is not assigned!");
-                return false;
-            }
-
-            // Check if player has enough coins
-            if (uiManager.coins < theme.price)
-            {
-                Debug.Log($"[ThemeShopManager] Not enough coins to purchase '{theme.themeName}'. Required: {theme.price}, Have: {uiManager.coins}");
-                uiManager.NotEnoughCoins.SetActive(true);
-
-                return false;
-            }
-
-            // Spend coins
-            uiManager.SpendCoins(theme.price);
-
-            // Mark as purchased
-            MarkThemeAsPurchased(theme);
-
-            // Update UI
-            if (themeItemUIs.TryGetValue(theme, out GameObject itemUI))
-            {
-                ThemeShopItemUI itemComponent = itemUI.GetComponent<ThemeShopItemUI>();
-                if (itemComponent != null)
+                if (themeItemUIs.TryGetValue(theme, out GameObject itemUI) && itemUI != null)
                 {
-                    itemComponent.UpdatePurchaseStatus(true);
+                    itemUI.GetComponent<ThemeShopItemUI>()?.UpdatePurchaseStatus(true);
                 }
-            }
 
-            Debug.Log($"[ThemeShopManager] Successfully purchased theme '{theme.themeName}' for {theme.price} coins.");
-            return true;
+                onUnlocked?.Invoke();
+            });
         }
 
         /// <summary>

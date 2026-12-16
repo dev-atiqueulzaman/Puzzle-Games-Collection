@@ -80,19 +80,20 @@ namespace BBG.WordSearch
 			// Check if the category is locked
 			if (GameManager.Instance.IsCategoryLocked(selectedCategory))
 			{
-				switch (selectedCategory.lockType)
+				if (selectedCategory.lockType == CategoryInfo.LockType.IAP)
 				{
-					case CategoryInfo.LockType.Coins:
-					case CategoryInfo.LockType.Keys:
-						// Show the unlock popup
-						ShowUnlockCategoryPopup(selectedCategory);
-						break;
-					case CategoryInfo.LockType.IAP:
-						// Start the buy product flow
-						#if BBG_MT_IAP
-						BBG.MobileTools.IAPManager.Instance.BuyProduct(selectedCategory.iapProductId);
-						#endif
-						break;
+					// Start the buy product flow
+					#if BBG_MT_IAP
+					BBG.MobileTools.IAPManager.Instance.BuyProduct(selectedCategory.iapProductId);
+					#endif
+				}
+				else
+				{
+					AdsAdapter.showRewardedVideoWithDelay(() =>
+					{
+						GameManager.Instance.UnlockCategoryByAd(categoryInfo);
+						categoryListHandler.Refresh();
+					});
 				}
 			}
 			else

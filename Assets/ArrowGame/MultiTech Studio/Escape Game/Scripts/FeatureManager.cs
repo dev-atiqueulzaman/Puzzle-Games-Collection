@@ -93,6 +93,27 @@ namespace MultiTechStudio.EscapeGame
             buyDestroyerByAdsButton?.onClick.AddListener(BuyDestroyerByAdsButtonClicked);
             closeBuyDestroyerButton?.onClick.AddListener(CloseBuyDestroyerUI);
             cancelEraseButton?.onClick.AddListener(CancelEraseButton);
+            RefreshLockUI();
+        }
+
+        [Header("Locked until its unlock level")]
+        [SerializeField] private GameObject hintLockedIndicator;
+        [SerializeField] private GameObject hintCounterParent;
+        [SerializeField] private GameObject destroyerLockedIndicator;
+        [SerializeField] private GameObject eraserCounterParent;
+
+        public void RefreshLockUI()
+        {
+            var ftue = FTUEManager.Instance;
+            SetLocked(ftue != null && !ftue.IsHintUnlocked(), hintButton, hintLockedIndicator, hintCounterParent);
+            SetLocked(ftue != null && !ftue.IsEraserUnlocked(), destroyerButton, destroyerLockedIndicator, eraserCounterParent);
+        }
+
+        private static void SetLocked(bool locked, Button button, GameObject indicator, GameObject counter)
+        {
+            if (button != null) button.interactable = !locked;
+            if (indicator != null) indicator.SetActive(locked);
+            if (counter != null) counter.SetActive(!locked);
         }
 
         public bool CanShowHint()
@@ -150,6 +171,9 @@ namespace MultiTechStudio.EscapeGame
             PlayerPrefs.SetInt(HintCountKey, hintCount);
             PlayerPrefs.Save();
             UpdateHintCountText();
+
+            FTUEManager.Instance?.CompleteHintTutorial();
+            LevelManager.Instance.HideTutorial();
         }
 
         public void ShowGrid()
@@ -175,6 +199,7 @@ namespace MultiTechStudio.EscapeGame
             destroyerMessage.SetActive(true);
             Debug.Log("Show Destroyer");
             LevelManager.Instance.eraserActive = true;
+            LevelManager.Instance.AdvanceEraserTutorialStep();
         }
 
         #region UI Things
@@ -268,6 +293,9 @@ namespace MultiTechStudio.EscapeGame
         {
             LevelManager.Instance.eraserActive = false;
             destroyerMessage.SetActive(false);
+            // Cancelling mid-tutorial goes back to its first step
+            LevelManager.Instance.HideTutorial();
+            LevelManager.Instance.ShowTutorial();
         }
 
         private void BuyHintButtonClicked()

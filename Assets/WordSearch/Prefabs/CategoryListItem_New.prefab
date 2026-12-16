@@ -493,6 +493,7 @@ MonoBehaviour:
   coinsUnlockAmountText: {fileID: 7416425665774659502}
   keysUnlockAmountText: {fileID: 8255661395625650229}
   iapUnlockPriceText: {fileID: 6073448182569217522}
+  videoIcon: {fileID: 21300000, guid: e9cb8d301e3b8694fb1d3938e25d9fee, type: 3}
 --- !u!114 &8589637518982811301
 MonoBehaviour:
   m_ObjectHideFlags: 0

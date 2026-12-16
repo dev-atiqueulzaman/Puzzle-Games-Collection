@@ -14,6 +14,9 @@ public class SwappingAnimation : MonoBehaviour
     public float moveDuration = 0.5f;
     public float autoSwapDelay = 2f;
 
+    // Turned off in a new player's first session, so the Arrow card stays put
+    [HideInInspector] public bool autoSwap = true;
+
     private float timer;
     private bool isAnimating;
 
@@ -28,6 +31,8 @@ public class SwappingAnimation : MonoBehaviour
     {
         if (isAnimating)
             return;
+
+        if (!autoSwap) return;
 
         // Auto swap
         timer += Time.deltaTime;

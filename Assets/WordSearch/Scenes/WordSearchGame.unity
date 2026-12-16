@@ -3015,7 +3015,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &252071994
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8008,7 +8008,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &562979829
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13116,6 +13116,13 @@ MonoBehaviour:
   musicToggleHandle: {fileID: 1247330823}
   musicToggleOnColor: {r: 1, g: 0.56321496, b: 0.3066038, a: 1}
   musicToggleOffColor: {r: 0.46333218, g: 0.5901567, b: 0.7169812, a: 1}
+  vibrationToggle: {fileID: 0}
+  vibrationToggleBackground: {fileID: 0}
+  vibrationToggleHandle: {fileID: 0}
+  removeAdsButton: {fileID: 0}
+  removeAdsLabel: {fileID: 0}
+  restoreButton: {fileID: 0}
+  privacyOptionsButton: {fileID: 0}
   toggleAnimationDuration: 0.2
 --- !u!1 &957945647
 GameObject:
@@ -17606,7 +17613,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -250}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1284215756
 MonoBehaviour:
@@ -28974,7 +28981,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8b6003afc8233514aab1959da5a1914c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bace7d054d782544cbbd840993e28776, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -30759,7 +30766,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0b3749b6d75d8464aa6687ed8a9fa7d7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 67e6143a85ec0ae4891ebaff3851ac12, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

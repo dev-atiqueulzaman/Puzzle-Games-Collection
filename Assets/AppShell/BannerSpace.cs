@@ -58,7 +58,11 @@ public class BannerSpace : MonoBehaviour
             // A small gap so captions hanging below a button stay readable
             float height = (Screen.safeArea.yMin + HeightPixels) / canvas.scaleFactor + 24f;
             foreach (Transform child in canvas.transform)
+            {
+                // Arrow's booster bar already sits above the banner, so its panel stays at bottom 0
+                if (scene.name == "ArrowGame" && child.name == "Play Ui") continue;
                 Lift(child as RectTransform, height);
+            }
         }
     }
 

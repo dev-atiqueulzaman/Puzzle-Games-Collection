@@ -28,6 +28,7 @@ namespace BBG.WordSearch
 
 		[Header("Data")]
 		[SerializeField] private string					characters				= null;
+		private const int FreeCategoryCount = 2;
 		[SerializeField] private List<CategoryInfo>		categoryInfos			= null;
 		[SerializeField] private List<DifficultyInfo>	difficultyInfos			= null;
 
@@ -279,14 +280,13 @@ namespace BBG.WordSearch
 				return;
 			}
 
-			// Check if the player has enough coins
-			if (Coins < coinCostWordHint)
+			// The hint is free after a rewarded ad
+			Board board = ActiveBoard;
+
+			AdsAdapter.showRewardedVideoWithDelay(() =>
 			{
-				// Show the not enough coins popup
-				PopupManager.Instance.Show("not_enough_coins");
-			}
-			else
-			{
+				if (ActiveBoard != board) return;
+
 				// Pick a random word to show
 				string wordToShow = nonFoundWords[Random.Range(0, nonFoundWords.Count)];
 
@@ -296,11 +296,8 @@ namespace BBG.WordSearch
 				// Highlight the word
 				characterGrid.ShowWordHint(wordToShow);
 
-				// Deduct the cost
-				global::DataSaver.SpendCoins(coinCostWordHint);
-
 				SoundManager.Instance.Play("hint-used");
-			}
+			});
 		}
 
 		/// <summary>
@@ -308,17 +305,8 @@ namespace BBG.WordSearch
 		/// </summary>
 		public void HintHighlightLetter()
 		{
-			// Check if the player has enough coins
-			if (Coins < coinCostLetterHint)
-			{
-				// Show the not enough coins popup
-				PopupManager.Instance.Show("not_enough_coins");
-            }
-			else
-			{
-                // Show the popup where the user can select the letter to highlight on the board
-                PopupManager.Instance.Show("choose_highlight_letter", new object[] { ActiveBoard }, OnChooseHighlightLetterPopupClosed);
-			}
+			// The ad plays after a letter is picked, so cancelling the popup costs nothing
+			PopupManager.Instance.Show("choose_highlight_letter", new object[] { ActiveBoard }, OnChooseHighlightLetterPopupClosed);
 		}
 
 		/// <summary>
@@ -351,12 +339,17 @@ namespace BBG.WordSearch
 		}
 
 		/// <summary>
-		/// Returns true if the given category is locked
+		/// Returns true if the given category is locked. The first two are free, the rest are unlocked with a rewarded ad.
 		/// </summary>
 		public bool IsCategoryLocked(CategoryInfo categoryInfo)
 		{
-			// Check if it has been unlocked
-			if (categoryInfo.lockType == CategoryInfo.LockType.None || UnlockedCategories.Contains(categoryInfo.saveId))
+			if (categoryInfos.IndexOf(categoryInfo) < FreeCategoryCount || UnlockedCategories.Contains(categoryInfo.saveId))
+			{
+				return false;
+			}
+
+			// Categories the player had already started before the lock was added stay open
+			if (LastCompletedLevels.ContainsKey(categoryInfo.saveId) || HasSavedCasualBoard(categoryInfo))
 			{
 				return false;
 			}
@@ -369,6 +362,12 @@ namespace BBG.WordSearch
 			}
 
 			return true;
+		}
+
+		public void UnlockCategoryByAd(CategoryInfo categoryInfo)
+		{
+			UnlockedCategories.Add(categoryInfo.saveId);
+			FirebaseManager.LogEvent("word_categoryunlocked_" + categoryInfo.displayName.ToLower());
 		}
 
 		/// <summary>
@@ -445,16 +444,20 @@ namespace BBG.WordSearch
 				// Get the letter that was selected
 				char letter = (char)outData[0];
 
-				// Set the letter as used so we can re-highlight it when loaded from save
-				ActiveBoard.letterHintsUsed.Add(letter);
+				Board board = ActiveBoard;
 
-				// Highlight it on the board
-				characterGrid.ShowLetterHint(letter);
+				AdsAdapter.showRewardedVideoWithDelay(() =>
+				{
+					if (ActiveBoard != board) return;
 
-				// Deduct the cost
-				global::DataSaver.SpendCoins(coinCostLetterHint);
+					// Set the letter as used so we can re-highlight it when loaded from save
+					ActiveBoard.letterHintsUsed.Add(letter);
 
-				SoundManager.Instance.Play("hint-used");
+					// Highlight it on the board
+					characterGrid.ShowLetterHint(letter);
+
+					SoundManager.Instance.Play("hint-used");
+				});
 			}
 		}
 

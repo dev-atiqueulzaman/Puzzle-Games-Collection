@@ -147,6 +147,17 @@ namespace MultiTechStudio.EscapeGame
             UpdateLives();
             OnCoinsChanged += OnCoinsChangedHandler;
             SoundManager.Instance.PlayMusic("music1", loop: true, fadeInDuration: 1f);
+
+            // The game opens straight into the current level; Home is still reachable from inside
+            if (mainMenu != null) mainMenu.SetActive(false);
+            StartCoroutine(PlayNextFrame());
+        }
+
+        // Waits a frame so LevelManager has spawned the level
+        private System.Collections.IEnumerator PlayNextFrame()
+        {
+            yield return null;
+            PlayButtonClicked();
         }
         void OnDisable()
         {
@@ -198,6 +209,7 @@ namespace MultiTechStudio.EscapeGame
             UpdateCoinsText();
             UpdateLives();
             GridManager.I?.AnimateDotsOnLevelStart();
+            levelManager.PlayLevelFormationIntro();
             levelManager.levelState = LevelState.Playing;
 
             FirebaseManager.LogEvent("arrow_startlevel_" + levelManager.currentLevelIndex + 1);
@@ -525,6 +537,7 @@ namespace MultiTechStudio.EscapeGame
             UpdateCoinsText();
             UpdateLives();
             GridManager.I?.AnimateDotsOnLevelStart();
+            levelManager.PlayLevelFormationIntro();
             levelManager.levelState = LevelState.Playing;
         }
 
