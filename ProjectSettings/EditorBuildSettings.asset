@@ -12,9 +12,6 @@ EditorBuildSettings:
     path: Assets/GenericBaseCode/GitData/_0 Generic Plugin/Scenes/adsinit.unity
     guid: 46cb5a400bcb21b4bab3a61b74630d1c
   - enabled: 1
-    path: Assets/GenericBaseCode/GitData/_0 Generic Plugin/Scenes/splashscreenFBinit.unity
-    guid: 556742f62bbdc684786274db8856018a
-  - enabled: 1
     path: Assets/GameSelectionScene.unity
     guid: d5caa0daf6f11fb4bbecd74ffe0421e3
   - enabled: 1

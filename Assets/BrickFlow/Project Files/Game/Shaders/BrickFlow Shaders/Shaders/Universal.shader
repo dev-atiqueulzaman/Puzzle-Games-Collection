@@ -98,7 +98,6 @@ Shader "BrickFlow/Universal"
             // Custom features includes
             #include_with_pragmas "Includes/Universal/UniversalLitInit.hlsl"
             #include "Includes/Universal/UniversalLitPass.hlsl"
-            #pragma multi_compile _ LOD_FADE_CROSSFADE
 
             ENDHLSL
         }

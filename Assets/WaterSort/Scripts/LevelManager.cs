@@ -30,7 +30,11 @@ public class LevelManager : MonoBehaviour
 
     public bool HaveUndo => _undoStack.Count > 0;
 
-    public bool IsTransfer { get; set; }
+    // Tubes taking part in a pour. Pours on different tubes can run at the same time, so a fast
+    // player does not wait for one pour to finish before starting the next.
+    private readonly HashSet<Holder> _busyHolders = new HashSet<Holder>();
+
+    public bool IsTransfer => _busyHolders.Count > 0;
 
     private bool CanUseBooster => CurrentState == State.Playing && !IsTransfer;
 
@@ -86,7 +90,12 @@ public class LevelManager : MonoBehaviour
 
     public void OnClickUndo()
     {
-        if (!CanUseBooster || _undoStack.Count <= 0)
+        if (CurrentState != State.Playing || _undoStack.Count <= 0)
+            return;
+
+        // Wait only if the move being undone is still pouring
+        var last = _undoStack.Peek();
+        if (_busyHolders.Contains(last.FromHolder) || _busyHolders.Contains(last.ToHolder))
             return;
 
         if (FreeUndosLeft > 0)
@@ -231,11 +240,15 @@ public class LevelManager : MonoBehaviour
     // ReSharper disable Unity.PerformanceAnalysis
     private void OnClickHolder(Holder holder)
     {
-        if(IsTransfer)
+        // A tube that is pouring or being poured into cannot be used until it settles
+        if (_busyHolders.Contains(holder))
             return;
 
         if (_removeColorMode)
         {
+            if (IsTransfer)
+                return;
+
             _removeColorMode = false;
             if (holder.TopLiquid != null)
             {
@@ -261,12 +274,13 @@ public class LevelManager : MonoBehaviour
                 };
                 _undoStack.Push(moveData);
 
-                IsTransfer = true;
-                StartCoroutine(SimpleCoroutine.CoroutineEnumerator(pendingHolder.MoveAndTransferLiquid(holder, CheckAndGameOver),()=>
+                var source = pendingHolder;
+                _busyHolders.Add(source);
+                _busyHolders.Add(holder);
+                StartCoroutine(SimpleCoroutine.CoroutineEnumerator(source.MoveAndTransferLiquid(holder, CheckAndGameOver), () =>
                 {
-
-                    IsTransfer = false;
-
+                    _busyHolders.Remove(source);
+                    _busyHolders.Remove(holder);
                 }));
             }
             else

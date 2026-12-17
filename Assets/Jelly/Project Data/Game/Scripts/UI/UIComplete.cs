@@ -76,8 +76,10 @@ namespace Watermelon
             nextAdButton.interactable = true;
             nextAdText.SetActive(true);
             nextAdIcon.SetActive(true);
-            nextAdIconLabel.SetActive(true);
-            nextButtonText.SetActive(true);
+            // The ad icon already says "AD", so its extra label stays hidden
+            nextAdIconLabel.SetActive(false);
+            // The green button already shows an arrow, so its "Next Level" label stays hidden
+            nextButtonText.SetActive(false);
 
             if (coinsFlyAnimation != null)
                 coinsFlyAnimation.FlyMoney();

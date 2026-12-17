@@ -14,7 +14,6 @@
 
     // -------------------------------------
     // Unity defined keywords
-    #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 
     #pragma shader_feature_local EMISSION_ON
     #pragma shader_feature_local SPECULAR_ON
