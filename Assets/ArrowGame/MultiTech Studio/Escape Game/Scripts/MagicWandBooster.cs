@@ -349,7 +349,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                uiManager.NotEnoughCoins.SetActive(true);
+                StorePanel.ShowNotEnoughCoins();
             }
         }
 

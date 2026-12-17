@@ -311,7 +311,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                uiManager.NotEnoughCoins.SetActive(true);
+                StorePanel.ShowNotEnoughCoins();
             }
         }
 
@@ -339,7 +339,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                uiManager.NotEnoughCoins.SetActive(true);
+                StorePanel.ShowNotEnoughCoins();
             }
         }
 
@@ -367,7 +367,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                uiManager.NotEnoughCoins.SetActive(true);
+                StorePanel.ShowNotEnoughCoins();
             }
         }
 

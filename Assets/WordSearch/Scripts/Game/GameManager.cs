@@ -381,7 +381,7 @@ namespace BBG.WordSearch
 					if (Coins < categoryInfo.unlockAmount)
 					{
 						// Show not enough coins popup
-						PopupManager.Instance.Show("not_enough_coins");
+						StorePanel.ShowNotEnoughCoins();
 					}
 					else
 					{

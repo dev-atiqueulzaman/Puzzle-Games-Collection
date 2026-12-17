@@ -56,6 +56,10 @@ public class AppShell : MonoBehaviour
         fader.blocksRaycasts = false;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+
+        // Subscribers stay ad-free from the first frame; the store confirms it a moment later
+        HubStore.ApplySavedState();
+        HubStore.Connect();
     }
 
     private void OnDestroy()
@@ -116,6 +120,12 @@ public class AppShell : MonoBehaviour
     private void OnBack()
     {
         if (loading) return;
+
+        if (StorePanel.IsOpen)
+        {
+            StorePanel.Close();
+            return;
+        }
 
         if (dialog != null)
         {
