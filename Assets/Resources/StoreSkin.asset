@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09356b54f8a419243a62d73018fddf8d, type: 3}
+  m_Name: StoreSkin
+  m_EditorClassIdentifier: Assembly-CSharp::StoreSkin
+  panel: {fileID: 21300000, guid: c1f83d26dfda15749978965ba4ee18e6, type: 3}
+  card: {fileID: 21300000, guid: 1c001184b46ca01489f9dafcc719df36, type: 3}
+  button: {fileID: 21300000, guid: c1f83d26dfda15749978965ba4ee18e6, type: 3}
+  close: {fileID: 21300000, guid: a5a54968a214d614483c648961db7732, type: 3}
+  coin: {fileID: 21300000, guid: 62f86e9921ed99c498d9aa7f8c6ac778, type: 3}
+  crown: {fileID: 21300000, guid: 08a4c48621ea8864fa47b82fec722d79, type: 3}
+  titleFont: {fileID: 11400000, guid: c1482dbce654844b9ba1c753cbea5d80, type: 2}
+  buttonFont: {fileID: 11400000, guid: c2f49fe8c22d94f9a9e6cd06ad490155, type: 2}
+  bodyFont: {fileID: 11400000, guid: a23cef2fb0d852844af063d772458da8, type: 2}

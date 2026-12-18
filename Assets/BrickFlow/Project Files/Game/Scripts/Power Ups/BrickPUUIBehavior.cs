@@ -187,6 +187,9 @@ namespace BrickFlow
         {
             if (isLocked) return;
 
+            // Boosters bought in packs live in the shared wallet; use one before asking for coins
+            if (settings.Save.Amount <= 0) BrickPUController.TryDrainWallet(settings.Type);
+
             if (settings.Save.Amount > 0)
             {
                 if (!behavior.IsBusy)

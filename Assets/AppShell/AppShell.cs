@@ -82,6 +82,11 @@ public class AppShell : MonoBehaviour
 
         CloseDialog();
         gameWillHandleBack = false;
+
+        // Any scene after the hub in the build is a game; remember it so the hub can offer deals on return
+        if (scene.name != HubScene && scene.buildIndex > SceneUtility.GetBuildIndexByScenePath("Assets/GameSelectionScene.unity"))
+            OfferManager.NoteGamePlayed();
+
         fader.DOKill();
         fader.alpha = 1f;
         fader.blocksRaycasts = false;

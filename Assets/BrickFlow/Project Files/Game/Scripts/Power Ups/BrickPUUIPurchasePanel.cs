@@ -102,7 +102,21 @@ namespace BrickFlow
             bool purchaseSuccessful = BrickPUController.PurchasePowerUp(settings.Type);
 
             if (purchaseSuccessful)
+            {
                 BrickUIController.HidePage<BrickPUUIPurchasePanel>();
+            }
+            else
+            {
+                // Not enough coins: offer an ad, coins or a booster pack
+                var type = settings.Type;
+                var walletType = BrickPUController.WalletTypeOf(type);
+                if (walletType.HasValue)
+                    BoosterWallet.RequestMore(walletType.Value, () =>
+                    {
+                        if (BrickPUController.TryDrainWallet(type))
+                            BrickUIController.HidePage<BrickPUUIPurchasePanel>();
+                    });
+            }
         }
 
         public void OnPurchaseRVButtonClicked()

@@ -283,7 +283,7 @@ namespace BBG.WordSearch
 			// The hint is free after a rewarded ad
 			Board board = ActiveBoard;
 
-			AdsAdapter.showRewardedVideoWithDelay(() =>
+			RunHint(() =>
 			{
 				if (ActiveBoard != board) return;
 
@@ -436,6 +436,15 @@ namespace BBG.WordSearch
 
 		#region Private Methods
 
+		// A hint from the shared booster wallet is free; otherwise it costs a rewarded ad
+		private void RunHint(System.Action reveal)
+		{
+			if (BoosterWallet.TryUse(BoosterWallet.Type.Hint))
+				reveal();
+			else
+				AdsAdapter.showRewardedVideoWithDelay(() => reveal());
+		}
+
 		private void OnChooseHighlightLetterPopupClosed(bool cancelled, object[] outData)
 		{
 			// If the popup was not cancelled then the user selected a letter
@@ -446,7 +455,7 @@ namespace BBG.WordSearch
 
 				Board board = ActiveBoard;
 
-				AdsAdapter.showRewardedVideoWithDelay(() =>
+				RunHint(() =>
 				{
 					if (ActiveBoard != board) return;
 

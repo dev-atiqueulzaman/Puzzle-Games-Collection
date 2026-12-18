@@ -35,7 +35,8 @@ namespace BlockPuzzleGameToolkit.Scripts.Popups
         {
             price = GameManager.instance.GameSettings.continuePrice;
             continuePrice.text = price.ToString();
-            continueButton.interactable = DataSaverBridge.GetCoins() >= price;
+            // Always tappable: with too few coins it opens Get More instead of a dead button
+            continueButton.interactable = true;
             continueButton.onClick.RemoveListener(Continue);
             continueButton.onClick.AddListener(Continue);
             timer = GameManager.instance.GameSettings.failedTimerStart;
@@ -74,9 +75,27 @@ namespace BlockPuzzleGameToolkit.Scripts.Popups
 
         private void Continue()
         {
+            // A revive from the shared booster wallet is free
+            if (BoosterWalletBridge.TryUseRevive())
+            {
+                CancelInvoke(nameof(UpdateTimer));
+                StopInteration();
+                DOVirtual.DelayedCall(0.3f, ContinueGame);
+                return;
+            }
+
             if (DataSaverBridge.GetCoins() < price || !DataSaverBridge.SpendCoins(price))
             {
-                MenuManager.instance.ShowPopup<CoinsShop>();
+                // Not enough coins: offer an ad, coins or a pack. A granted revive continues the game
+                BoosterWalletBridge.RequestRevive(() =>
+                {
+                    if (this != null && continueButton.interactable && BoosterWalletBridge.TryUseRevive())
+                    {
+                        CancelInvoke(nameof(UpdateTimer));
+                        StopInteration();
+                        DOVirtual.DelayedCall(0.3f, ContinueGame);
+                    }
+                });
                 return;
             }
 

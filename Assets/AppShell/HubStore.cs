@@ -17,6 +17,22 @@ public static class HubStore
     public const string SubMonthlyId = "sub_monthly";
     public const string SubYearlyId = "sub_yearly";
 
+    public const string Coins25kId = "coins_25k";
+    public const string Coins60kId = "coins_60k";
+    public const string BoostersSmallId = "boosters_small";
+    public const string BoostersLargeId = "boosters_large";
+    // One-time offers (non-consumable so the store itself enforces "once")
+    public const string StarterPackId = "pack_starter";
+    public const string NoAdsPlusId = "noads_plus";
+
+    public const int StarterCoins = 3000;
+    public const int StarterBoosters = 3;
+    public const int NoAdsPlusCoins = 5000;
+    public const int SmallBoosters = 5;
+    public const int LargeBoosters = 15;
+
+    private const string StarterGrantedKey = "starter_granted";
+    private const string NoAdsPlusGrantedKey = "noads_plus_granted";
     private const string SubActiveKey = "sub_active";
     private const string SubVerifiedKey = "sub_verified_ticks";
     // A subscriber stays ad-free this long without the store confirming (offline play)
@@ -29,6 +45,8 @@ public static class HubStore
         { Coins1kId, 1000 },
         { Coins5kId, 5000 },
         { Coins10kId, 10000 },
+        { Coins25kId, 25000 },
+        { Coins60kId, 60000 },
     };
 
     private static StoreController store;
@@ -41,6 +59,8 @@ public static class HubStore
     public static event Action<string> Message;
 
     public static bool OwnsNoAds => Prefs.RemoveAds;
+
+    public static bool StarterPackBought => PlayerPrefs.GetInt(StarterGrantedKey, 0) == 1;
 
     public static bool IsSubscribed
     {
@@ -102,7 +122,14 @@ public static class HubStore
             await store.Connect();
             connected = true;
 
-            var products = new List<ProductDefinition> { new ProductDefinition(NoAdsId, ProductType.NonConsumable) };
+            var products = new List<ProductDefinition>
+            {
+                new ProductDefinition(NoAdsId, ProductType.NonConsumable),
+                new ProductDefinition(NoAdsPlusId, ProductType.NonConsumable),
+                new ProductDefinition(StarterPackId, ProductType.NonConsumable),
+                new ProductDefinition(BoostersSmallId, ProductType.Consumable),
+                new ProductDefinition(BoostersLargeId, ProductType.Consumable),
+            };
             foreach (var pack in CoinPacks.Keys)
                 products.Add(new ProductDefinition(pack, ProductType.Consumable));
             foreach (var sub in SubIds)
@@ -124,6 +151,7 @@ public static class HubStore
     public static void Buy(string productId)
     {
         if (productId == NoAdsId && OwnsNoAds) return;
+        if (productId == StarterPackId && StarterPackBought) return;
         if (!connected)
         {
             Connect();
@@ -164,6 +192,27 @@ public static class HubStore
         });
     }
 
+    private const string DripDayKey = "sub_drip_day";
+
+    /// <summary>
+    /// Premium perk: one of every booster, once per calendar day (UTC). Safe to call often.
+    /// Returns true when boosters were added.
+    /// </summary>
+    public static bool ClaimDailyDrip()
+    {
+        if (!IsSubscribed) return false;
+
+        int today = (int)(DateTime.UtcNow.Date - new DateTime(2020, 1, 1)).TotalDays;
+        if (PlayerPrefs.GetInt(DripDayKey, -1) == today) return false;
+
+        PlayerPrefs.SetInt(DripDayKey, today);
+        PlayerPrefs.Save();
+        BoosterWallet.AddAll(1);
+        FirebaseManager.LogEvent("premium_daily_boosters");
+        Message?.Invoke("Premium: daily boosters added!");
+        return true;
+    }
+
     /// <summary>Applies the saved subscription state to the ads switch at app start.</summary>
     public static void ApplySavedState()
     {
@@ -190,6 +239,8 @@ public static class HubStore
             return;
         }
 
+        FirebaseManager.LogEvent("iap_" + id);
+
         if (id == NoAdsId)
         {
             GrantNoAds();
@@ -199,6 +250,29 @@ public static class HubStore
         {
             DataSaver.AddCoins(coins);
             Message?.Invoke(coins + " coins added!");
+            Changed?.Invoke();
+        }
+        else if (id == BoostersSmallId || id == BoostersLargeId)
+        {
+            BoosterWallet.AddAll(id == BoostersSmallId ? SmallBoosters : LargeBoosters);
+            Message?.Invoke("Boosters added!");
+            Changed?.Invoke();
+        }
+        else if (id == StarterPackId)
+        {
+            GrantOnce(StarterGrantedKey, () =>
+            {
+                DataSaver.AddCoins(StarterCoins);
+                BoosterWallet.AddAll(StarterBoosters);
+            });
+            Message?.Invoke("Starter Pack added!");
+            Changed?.Invoke();
+        }
+        else if (id == NoAdsPlusId)
+        {
+            GrantNoAds();
+            GrantOnce(NoAdsPlusGrantedKey, () => DataSaver.AddCoins(NoAdsPlusCoins));
+            Message?.Invoke("Ads removed + coins added!");
             Changed?.Invoke();
         }
         else if (Array.IndexOf(SubIds, id) >= 0)
@@ -221,7 +295,8 @@ public static class HubStore
         foreach (var order in orders.ConfirmedOrders)
         {
             string id = FirstProduct(order);
-            if (id == NoAdsId) GrantNoAds();
+            if (id == NoAdsId || id == NoAdsPlusId) GrantNoAds();
+            else if (id == StarterPackId) PlayerPrefs.SetInt(StarterGrantedKey, 1);
             else if (Array.IndexOf(SubIds, id) >= 0) subscribed = true;
         }
 
@@ -233,6 +308,15 @@ public static class HubStore
 
         // The store lists only current subscriptions, so no entry means it has ended
         SetSubscribed(subscribed);
+    }
+
+    // Grants a reward only once per install, so restores never pay twice
+    private static void GrantOnce(string key, Action grant)
+    {
+        if (PlayerPrefs.GetInt(key, 0) == 1) return;
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+        grant();
     }
 
     private static void GrantNoAds()
@@ -252,6 +336,7 @@ public static class HubStore
         PlayerPrefs.Save();
         AdsAdapter.isSubscribed = active;
         if (active && AdsAdapter._self != null) AdsAdapter.hideBanner();
+        if (active) ClaimDailyDrip();
         Changed?.Invoke();
     }
 }

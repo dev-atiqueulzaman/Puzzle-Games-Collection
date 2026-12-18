@@ -45,9 +45,16 @@ public class LevelManager : MonoBehaviour
 
     public int FreeUndosLeft { get; private set; } = 3;
 
-    // Pays with coins, or offers a rewarded ad for one use when the player cannot afford it
-    private void PayThen(int cost, Action use)
+    // Uses a booster from the shared wallet, else pays coins; if the player cannot afford it,
+    // the Get More popup offers an ad, coins or a pack for one use
+    private void PayThen(int cost, Action use, BoosterWallet.Type type)
     {
+        if (BoosterWallet.TryUse(type))
+        {
+            use();
+            return;
+        }
+
         if (ResourceManager.Coins >= cost)
         {
             ResourceManager.Coins -= cost;
@@ -55,9 +62,9 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        AdsAdapter.showRewardedVideoWithDelay(() =>
+        BoosterWallet.RequestMore(type, () =>
         {
-            if (this != null && CanUseBooster)
+            if (this != null && CanUseBooster && BoosterWallet.TryUse(type))
                 use();
         });
     }
@@ -105,7 +112,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        PayThen(UndoCost, UndoLastMove);
+        PayThen(UndoCost, UndoLastMove, BoosterWallet.Type.Undo);
     }
 
     private void UndoLastMove()
@@ -128,7 +135,7 @@ public class LevelManager : MonoBehaviour
         if (!CanUseBooster)
             return;
 
-        PayThen(ExtraTubeCost, AddExtraTube);
+        PayThen(ExtraTubeCost, AddExtraTube, BoosterWallet.Type.ExtraSlot);
     }
 
     private void AddExtraTube()
@@ -164,7 +171,7 @@ public class LevelManager : MonoBehaviour
         {
             StartCoroutine(PulseHolder(move.Value.from));
             StartCoroutine(PulseHolder(move.Value.to));
-        });
+        }, BoosterWallet.Type.Hint);
     }
 
     private (Holder from, Holder to)? FindHintMove()
@@ -253,7 +260,7 @@ public class LevelManager : MonoBehaviour
             if (holder.TopLiquid != null)
             {
                 var groupId = holder.TopLiquid.GroupId;
-                PayThen(RemoveColorCost, () => RemoveColorFromBoard(groupId));
+                PayThen(RemoveColorCost, () => RemoveColorFromBoard(groupId), BoosterWallet.Type.Hammer);
             }
             return;
         }

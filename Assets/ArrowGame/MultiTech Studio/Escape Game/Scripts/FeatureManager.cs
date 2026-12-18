@@ -237,7 +237,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                ShowBuyHintUI(0);
+                if (BoosterWallet.TryUse(BoosterWallet.Type.Hint)) { AddHint(); ShowHint(); } else ShowBuyHintUI(0);
             }
         }
 
@@ -249,7 +249,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                ShowBuyHintUI(1);
+                if (BoosterWallet.TryUse(BoosterWallet.Type.Shuffle)) { AddGrid(); ShowGrid(); } else ShowBuyHintUI(1);
             }
         }
 
@@ -261,7 +261,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                ShowBuyHintUI(2);
+                if (BoosterWallet.TryUse(BoosterWallet.Type.Hammer)) { AddDestroyer(); ShowDestroyer(); } else ShowBuyHintUI(2);
             }
         }
 
@@ -311,7 +311,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                StorePanel.ShowNotEnoughCoins();
+                BoosterWallet.RequestMore(BoosterWallet.Type.Hint, () => { if (BoosterWallet.TryUse(BoosterWallet.Type.Hint)) { AddHint(); CloseBuyHintUI(); } });
             }
         }
 
@@ -339,7 +339,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                StorePanel.ShowNotEnoughCoins();
+                BoosterWallet.RequestMore(BoosterWallet.Type.Shuffle, () => { if (BoosterWallet.TryUse(BoosterWallet.Type.Shuffle)) { AddGrid(); CloseBuyGridUI(); } });
             }
         }
 
@@ -367,7 +367,7 @@ namespace MultiTechStudio.EscapeGame
             else
             {
                 //uiManager.ShowStorePanel();
-                StorePanel.ShowNotEnoughCoins();
+                BoosterWallet.RequestMore(BoosterWallet.Type.Hammer, () => { if (BoosterWallet.TryUse(BoosterWallet.Type.Hammer)) { AddDestroyer(); CloseBuyDestroyerUI(); } });
             }
         }
 

@@ -373,7 +373,7 @@ public class GameManager : MonoBehaviour
 
 	public void ReviveBtn()
 	{
-		Debug.LogError("Reward Here");
+		if (BoosterWallet.TryUse(BoosterWallet.Type.ExtraSlot)) { ReviveCompleteMethod(true, ""); return; }
 		//Advertisements.Instance.ShowRewardedVideo(ReviveCompleteMethod);
 		AdsAdapter.showRewardedVideoWithDelay(() =>
 		{

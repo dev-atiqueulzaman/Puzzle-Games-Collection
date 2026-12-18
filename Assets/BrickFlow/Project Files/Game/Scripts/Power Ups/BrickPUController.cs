@@ -148,6 +148,27 @@ namespace BrickFlow
             popup.SetActive(false);
         }
 
+        // Shared booster wallet type for a power up, or null when the wallet has no match
+        public static BoosterWallet.Type? WalletTypeOf(BrickPUType powerUpType)
+        {
+            switch (powerUpType)
+            {
+                case BrickPUType.FreezeTimer: return BoosterWallet.Type.Freeze;
+                case BrickPUType.Hammer: return BoosterWallet.Type.Hammer;
+                case BrickPUType.Magnet: return BoosterWallet.Type.Magnet;
+                default: return null;
+            }
+        }
+
+        // Moves one booster from the shared wallet into this power up's own stock
+        public static bool TryDrainWallet(BrickPUType powerUpType)
+        {
+            var walletType = WalletTypeOf(powerUpType);
+            if (!walletType.HasValue || !BoosterWallet.TryUse(walletType.Value)) return false;
+            AddPowerUp(powerUpType, 1);
+            return true;
+        }
+
         public static void AddPowerUp(BrickPUType powerUpType, int amount)
         {
             if (powerUpsLink.ContainsKey(powerUpType))

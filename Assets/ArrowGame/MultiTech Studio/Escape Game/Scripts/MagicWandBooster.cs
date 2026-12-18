@@ -147,7 +147,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                ShowBuyMagicWandUI();
+                if (BoosterWallet.TryUse(BoosterWallet.Type.Magnet)) { AddMagicWand(); MagicWandButtonClicked(); } else ShowBuyMagicWandUI();
             }
         }
 
@@ -349,7 +349,7 @@ namespace MultiTechStudio.EscapeGame
             }
             else
             {
-                StorePanel.ShowNotEnoughCoins();
+                BoosterWallet.RequestMore(BoosterWallet.Type.Magnet, () => { if (BoosterWallet.TryUse(BoosterWallet.Type.Magnet)) { AddMagicWand(); CloseBuyMagicWandUI(); } });
             }
         }
 
