@@ -54,6 +54,7 @@ public static class StorePanel
         current = tab;
         Build();
         Refresh();
+        PanelFx.PlayOpen();
 
         HubStore.Changed += Refresh;
         HubStore.Message += ShowToast;
@@ -73,13 +74,21 @@ public static class StorePanel
         if (root == null) return;
         HubStore.Changed -= Refresh;
         HubStore.Message -= ShowToast;
-        Object.Destroy(root);
+        var closing = root;
         root = null;
+        PanelFx.PlayClose();
+        // Shrink and fade out, then remove
+        var raycaster = closing.GetComponent<GraphicRaycaster>();
+        if (raycaster != null) raycaster.enabled = false;
+        var fade = closing.AddComponent<CanvasGroup>();
+        fade.DOFade(0f, 0.18f).SetUpdate(true).SetLink(closing);
+        if (panel != null) panel.DOScale(0.88f, 0.18f).SetEase(Ease.InBack).SetUpdate(true).SetLink(closing);
+        Object.Destroy(closing, 0.2f);
     }
 
     private static void Build()
     {
-        root = new GameObject("StorePanel", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        root = new GameObject("StorePanel", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(NoPanelFx));
         Object.DontDestroyOnLoad(root);
         var canvas = root.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
